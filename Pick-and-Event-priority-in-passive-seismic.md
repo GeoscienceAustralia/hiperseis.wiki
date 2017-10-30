@@ -1,9 +1,10 @@
 ## Pick priority
-For us, the pick priority is order is the following: 
+For `passive-seismic`, the `pick`s priority order is the following: 
 
     Analyst > ISC/ENGDAHL > Antelope/Seiscomp3
 
 ## Event priority
+For `passive-seismic`, the `events`s priority order is the following: 
 
     ISC/ENGDHAL > Analyst > Antelope/Seiscomp3
 
