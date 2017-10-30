@@ -7,5 +7,4 @@ For us, the pick priority is order is the following:
 
     ISC/ENGDHAL > Analyst > Antelope/Seiscomp3
 
-See attached image details.
-
+[[/images/pick_event_priority.jpg|See attached image for details.]]
