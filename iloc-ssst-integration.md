@@ -16,7 +16,7 @@ data sets using source-specific station terms](https://watermark.silverchair.com
 [Fortran code here may be useful.](https://github.com/ThomasLecocq/comploc)
 
 Steps:
-1. Use `iloc` on an event and record the residuals.
+1. Use `iloc` on all event and record the residuals.
 1. Calculate mean/median `ssst` for each grid and each station and interpolate the residuals for the whole country.
 1. Use `iloc` for each event and go back to 1. Repeat this cycle a few times.
 1. Optionally do a `static station terms calculation` (at which step?)
