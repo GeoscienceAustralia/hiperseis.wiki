@@ -23,4 +23,4 @@ Steps:
 
 We are to either use a `thin plate spline interpolation with generalized cross validation` or `3D kriging` to interpolate the travel time residuals.
 
-Travel Time Residual: observed travel time - theoretical travel time.
+Defn of Travel Time Residual: observed travel time - theoretical travel time.
