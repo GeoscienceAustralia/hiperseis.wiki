@@ -21,4 +21,6 @@ Steps:
 1. Use `iloc` for each event and go back to 1. Repeat this cycle a few times.
 1. Optionally do a `static station terms calculation` (at which step?)
 
+We are to either use a `thin plate spline interpolation with generalized cross validation` or `3D kriging` to interpolate the travel time residuals.
 
+Travel Time Residual: observed travel time - theoretical travel time.
