@@ -14,4 +14,12 @@ TBD
 
 ### Raijin
 
-TBD
+Initial setup of Python 3 virtual environment:
+
+Start from a fresh login on raijin.nci.org.au
+
+1. In home directory, `mkdir venv` if this folder does not yet exist.
+2. `module purge`
+3. `module load python3/3.6.2`
+4. `python3 -m venv venv/py3.6.2`
+
