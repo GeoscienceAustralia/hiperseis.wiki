@@ -4,6 +4,14 @@
 
 TBD - this section describes setup in an environment where you need to install/build all 3rd party components yourself.
 
+### Linux
+
+TBD
+
+### Windows
+
+TBD. Anaconda distribution is recommended.
+
 Windows notes:
 * `toeplitz` library may not work on Windows - this is an issue yet to be resolved
 * Instead of `tables`, under Windows do `pip install pytables`
@@ -12,9 +20,34 @@ Windows notes:
 
 This section describes setup on the Australian [National Computational Infrastructure (NCI)](https://nci.org.au) facilities. NCI has two primary high end computational resource platforms - [Raijin](https://nci.org.au/systems-services/peak-system/raijin/) for batch HPC computation, and [VDI](https://nci.org.au/services/vdi/) for interactive development and analysis. Below are documented the setup steps for Python 3 on each of these platforms.
 
+Note that on VDI, a compatible environment has only been established for Python 3.5.2, whereas on Raijin one needs to use Python 3.6.2.
+
 ### VDI
 
-TBD
+**Initial setup of Python 3 virtual environment:**
+
+Start from a freshly opened terminal window on VDI.
+
+1. In home directory, `mkdir venv` if this folder does not yet exist.
+2. `module purge`
+3. `module load python3/3.5.2`
+4. `python3 -m venv venv/py3.5.2`
+5. Create a new file in your VDI home directory named `py3_vdi_setup.sh` and paste the following into it:
+```
+module purge
+module load git
+module load gcc/4.9.0
+module load python3
+module load cython/0.24-py3.5
+module load mpi4py
+module load libspatialindex/1.8.5
+module list
+source ~/venv/py3.5.2/bin/activate
+```
+6. Log out of VDI terminal and log in again.
+7. Each time you log in, run `source ~/py3_vdi_setup.sh` to activate your Python 3 virtual environment.
+
+For remainder of setup, follow instructions under **Installation of libraries to Python 3 virtual environment** below.
 
 ### Raijin
 
