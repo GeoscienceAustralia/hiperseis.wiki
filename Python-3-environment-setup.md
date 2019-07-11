@@ -37,9 +37,9 @@ Start from a freshly opened terminal window on VDI.
 module purge
 module load git
 module load gcc/4.9.0
-module load python3
+module load python3/3.5.2
 module load cython/0.24-py3.5
-module load mpi4py
+module load mpi4py/2.0.0-ompi-1.8.4-py3.5
 module load libspatialindex/1.8.5
 module list
 source ~/venv/py3.5.2/bin/activate
@@ -66,7 +66,7 @@ export LANG=en_AU.UTF-8
 module load git/2.9.5
 module load gcc/4.9.0
 module load python3/3.6.2
-module load mpi4py
+module load mpi4py/3.0.0-py36-omp10.2
 module load hdf5/1.8.14p
 module list
 source ~/venv/py3.6.2/bin/activate
