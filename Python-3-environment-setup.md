@@ -86,7 +86,7 @@ pip install --no-cache-dir numpy
 pip install --no-cache-dir pandas
 pip install --no-cache-dir click scipy
 pip install --no-cache-dir Cython
-pip install --no-cache-dir dask decorator joblib
+pip install --no-cache-dir dask decorator joblib distributed
 pip install --no-cache-dir fastdtw
 pip install --no-cache-dir matplotlib
 pip install --no-cache-dir obspy
