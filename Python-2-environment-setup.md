@@ -65,4 +65,33 @@ source ~/venv/py2.7.11/bin/activate
 
 **Installation of libraries to Python 2 virtual environment:**
 
-TBD
+1. Make sure you have run `source ~/py2_raijin_setup.sh` immediately after login.
+2. It is a good idea to verify you are seeing the correct versions of `python` and `pip`. Confirm that `which python` and `which pip` return paths to your `venv/py2.7.11/bin` folder.
+3. It is suggested at first to update `pip` using `pip install --upgrade pip`.
+4. For installing subsequent libraries using `pip`, it is highly recommended to always use the `--no-cache-dir` option to prevent `pip` from locally caching library downloads, as this can use up a lot of the very limited user home directory disk quota.
+5. This is not necessarily an exhaustive list of packages to install and the user should check the `requirements.txt` files in modules of the `hiperseis` library.  `pip install` the following packages (doing them one or two at a time can make it easier to build up your environment incrementally and isolate installation problems more easily):
+```
+pip install --no-cache-dir numpy
+pip install --no-cache-dir pandas
+pip install --no-cache-dir click scipy
+pip install --no-cache-dir Cython
+pip install --no-cache-dir dask decorator joblib distributed
+pip install --no-cache-dir fastdtw
+pip install --no-cache-dir matplotlib
+pip install --no-cache-dir obspy
+pip install --no-cache-dir toeplitz
+pip install --no-cache-dir netcdf4
+pip install --no-cache-dir mpi4py
+pip install --no-cache-dir h5py
+pip install --no-cache-dir obspyh5
+pip install --no-cache-dir pathlib2
+pip install --no-cache-dir pyasdf
+pip install --no-cache-dir pytz tqdm
+pip install --no-cache-dir Rtree
+pip install --no-cache-dir requests
+pip install --no-cache-dir tables
+pip install --no-cache-dir ujson
+pip install --no-cache-dir xarray
+pip install --no-cache-dir shapely
+pip install --no-cache-dir geographiclib
+```
