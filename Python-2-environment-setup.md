@@ -10,7 +10,31 @@ On both VDI and Raijin, a Python 2.7.11 compatible environment has been establis
 
 **Initial setup of Python 2 virtual environment:**
 
-TBD
+Start from a freshly opened terminal window on VDI.
+
+1. In home directory, `mkdir venv` if this folder does not yet exist.
+2. `module purge`
+3. `module load python/2.7.11 virtualenv/15.0.2-py2.7`
+4. `python -m virtualenv venv/py2.7.11`
+5. Create a new file in your VDI home directory named `py2_vdi_setup.sh` and paste the following into it:
+```
+module purge
+module load git/2.9.5
+module load gcc/4.9.0
+module load python/2.7.11
+module load virtualenv/py2.7
+module load cython/0.24-py2.7
+module load mpi4py/2.0.0-ompi-1.8.4-py2.7
+module load libspatialindex/1.8.5
+module list
+export PROJ_DIR=/g/data/ha3/am7399/local
+export PATH=$PROJ_DIR/bin:$PATH
+source ~/venv/py2.7.11/bin/activate
+```
+6. Log out of VDI terminal and log in again.
+7. Each time you log in, run `source ~/py2_vdi_setup.sh` to activate your Python 2 virtual environment.
+
+For remainder of setup, follow instructions under **Installation of libraries to Python 2 virtual environment** below.
 
 ### Raijin
 
@@ -19,3 +43,5 @@ TBD
 TBD
 
 **Installation of libraries to Python 2 virtual environment:**
+
+TBD
