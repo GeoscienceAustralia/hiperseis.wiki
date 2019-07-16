@@ -110,10 +110,6 @@ pip install --no-cache-dir scikit-learn
 
 Further libraries are required in order to use the full capabilities of `hiperseis`, and in particular `basemap`, `geos`, `proj` and `rf` libraries cannot be trivially installed with a single `pip install` command.
 
-**basemap library**
-
-TBD
-
 **geos library**
 
 @medlin01GA has built this for users operating under project storage code `ha3`. For such users, add the following to your `.bashrc` file:
@@ -147,6 +143,10 @@ pip install --no-cache-dir cartopy
 
 1. Run the above shell script and verify that `cartopy` installs successfully.
 2. Finally, install `rf` using `pip install --no-cache-dir rf`
+
+**basemap library**
+
+TBD - for Python 3, basemap requires minimum of version 6.1.0 of proj
 
 ### NCI setup summary
 
