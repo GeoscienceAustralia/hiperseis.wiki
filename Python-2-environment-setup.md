@@ -95,3 +95,47 @@ pip install --no-cache-dir xarray
 pip install --no-cache-dir shapely
 pip install --no-cache-dir geographiclib
 ```
+
+Further libraries are required in order to use the full capabilities of `hiperseis`, and in particular `basemap`, `geos`, `proj` and `rf` libraries cannot be trivially installed with a single `pip install` command.
+
+**basemap library**
+
+TBD
+
+**geos library**
+
+@medlin01GA has built this for users operating under project storage code `ha3`. For such users, add the following to your `.bashrc` or `.profile` file:
+```
+export GEOS_DIR=/g/data/ha3/am7399/local
+```
+
+**proj library**
+
+@medlin01GA has built this for users operating under project storage code `ha3`. For such users, add the following to your `.bashrc` or `.profile` file:
+```
+export PROJ_DIR=/g/data/ha3/am7399/local
+export PATH=$PROJ_DIR/bin:$PATH
+```
+
+**rf library**
+
+`rf` depends on `cartopy` which depends on `proj`, so before installing `rf` we make sure `cartopy` is installed. At the command line, make a shell script file containing the following commands:
+```
+if [ -n "$PROJ_DIR" ]; then
+  export PROJ_DIR=/g/data/ha3/am7399/local
+fi
+
+export C_INCLUDE_PATH=$C_INCLUDE_PATH:$PROJ_DIR/include
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PROJ_DIR/lib
+export LD_RUN_PATH=$LD_RUN_PATH:$PROJ_DIR/share
+export LIBRARY_PATH=$LIBRARY_PATH:$PROJ_DIR/lib
+
+pip install --no-cache-dir cartopy
+```
+
+1. Run the above shell script and verify that `cartopy` installs successfully.
+2. Finally, install `rf` using `pip install --no-cache-dir rf`
+
+### NCI setup summary
+
+If the above steps succeeded, you should be ready to use Python 2 on NCI with the `hiperseis` library.
