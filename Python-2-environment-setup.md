@@ -99,10 +99,6 @@ pip install --no-cache-dir scikit-learn
 
 Further libraries are required in order to use the full capabilities of `hiperseis`, and in particular `basemap`, `geos`, `proj` and `rf` libraries cannot be trivially installed with a single `pip install` command.
 
-**basemap library**
-
-TBD
-
 **geos library**
 
 @medlin01GA has built this for users operating under project storage code `ha3`. For such users, add the following to your `.bashrc` or `.profile` file:
@@ -136,6 +132,18 @@ pip install --no-cache-dir cartopy
 
 1. Run the above shell script and verify that `cartopy` installs successfully.
 2. Finally, install `rf` using `pip install --no-cache-dir rf`
+
+**basemap library**
+
+Make sure `PROJ_DIR` and `GEOS_DIR` environment variables have been set as shown above. @medlin01GA has cloned the relevant version of the `basemap` git repository and built it at path `/g/data/ha3/am7399/dev/basemap` on NCI. If you have to rebuild `basemap`, firstly make sure `PROJ_DIR` and `PROJ_LIB` are set to `/g/data/ha3/am7399/local`, then run `python setup build` before the `pip install` step below.
+
+To install `basemap` to your Python 2 environment:
+
+1. Make sure you are in your Python 2 virtual environment set up according to the instructions above.
+2. `cd /g/data/ha3/am7399/dev/basemap`
+3. `pip install -e .`
+4. `basemap` requires further manual steps to install properly: ``  ?? something to do with `pyproj.datadir.get_data_dir()` for pyproj 2.2.1 (on Raijin) vs `pyproj.datadir.pyproj_datadir` for pyproj 1.9.6 on VDI
+
 
 ### NCI setup summary
 
