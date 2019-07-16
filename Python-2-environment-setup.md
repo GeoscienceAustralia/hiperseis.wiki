@@ -94,6 +94,7 @@ pip install --no-cache-dir ujson
 pip install --no-cache-dir xarray
 pip install --no-cache-dir shapely
 pip install --no-cache-dir geographiclib
+pip install --no-cache-dir scikit-learn
 ```
 
 Further libraries are required in order to use the full capabilities of `hiperseis`, and in particular `basemap`, `geos`, `proj` and `rf` libraries cannot be trivially installed with a single `pip install` command.
