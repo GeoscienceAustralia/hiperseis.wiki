@@ -40,7 +40,28 @@ For remainder of setup, follow instructions under **Installation of libraries to
 
 **Initial setup of Python 2 virtual environment:**
 
-TBD
+Start from a fresh login on raijin.nci.org.au
+
+1. In home directory, `mkdir venv` if this folder does not yet exist.
+2. `module purge`
+3. `module load python/2.7.11`
+4. `pip install --user virtualenv`
+5. `python -m virtualenv venv/py2.7.11`
+6. Create a new file in your Raijin home directory named `py2_raijin_setup.sh` and paste the following into it:
+```
+module purge
+module load git/2.9.5
+module load gcc/4.9.0
+module load python/2.7.11
+module load mpi4py/2.0.0
+module list
+export PROJ_DIR=/g/data/ha3/am7399/local
+export PATH=$PROJ_DIR/bin:$PATH
+source ~/venv/py2.7.11/bin/activate
+```
+7. Log out of raijin and log in again.
+8. Each time you log in, run `source ~/py2_raijin_setup.sh` to activate your Python 2 virtual environment.
+
 
 **Installation of libraries to Python 2 virtual environment:**
 
