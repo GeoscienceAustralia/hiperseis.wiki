@@ -148,3 +148,9 @@ To install `basemap` to your Python 2 environment:
 ### NCI setup summary
 
 If the above steps succeeded, you should be ready to use Python 2 on NCI with the `hiperseis` library.
+
+-------------------
+
+## Technical Notes
+
+* A system build of `basemap` is installed on VDI, however this is not usable because it overrides numpy>=1.16 with a much older numpy==1.11 which does not meet minimum requirements for other Python libraries.
