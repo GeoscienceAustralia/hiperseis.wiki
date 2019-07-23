@@ -143,7 +143,7 @@ To install `basemap` to your Python 2 environment:
 1. Make sure you are in your Python 2 virtual environment set up according to the instructions above.
 2. `cd /g/data/ha3/am7399/dev/basemap`
 3. `pip install -e .`
-4. `basemap` requires further manual steps to install properly: ``  ?? something to do with `pyproj.datadir.get_data_dir()` for pyproj 2.2.1 (on Raijin) vs `pyproj.datadir.pyproj_datadir` for pyproj 1.9.6 on VDI
+4. To test basemap install, change to home directory (`cd ~`), and then verify that the following import works in your Python 2 virtual environment: `from mpl_toolkits.basemap import Basemap`
 
 
 ### NCI setup summary
