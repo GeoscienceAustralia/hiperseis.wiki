@@ -6,6 +6,8 @@ This section describes setup on the Australian [National Computational Infrastru
 
 On both VDI and Raijin, a Python 2.7.11 compatible environment has been established. Note that on both systems the system default is *Python 2.6*, which will not be usable with `hiperseis`, so it is essential the user `module load` a Python 2.7 module -- see instructions below.
 
+You can expect a complete Python virtual environment installation with the necessary libraries to take about 500 MB of disk space, so if your home directory has insufficient space, create a symbolic link from inside the `venv` folder to a folder on a larger capacity filesystem, such as project file storage.
+
 ### VDI
 
 **Initial setup of Python 2 virtual environment:**
