@@ -75,6 +75,7 @@ pip install --no-cache-dir numpy
 pip install --no-cache-dir pandas
 pip install --no-cache-dir click scipy
 pip install --no-cache-dir Cython
+pip install --no-cache-dir pyproj==1.9.6
 pip install --no-cache-dir dask decorator joblib distributed
 pip install --no-cache-dir fastdtw
 pip install --no-cache-dir matplotlib
@@ -154,3 +155,4 @@ If the above steps succeeded, you should be ready to use Python 2 on NCI with th
 ## Technical Notes
 
 * A system build of `basemap` is installed on VDI, however this is not usable because it overrides numpy>=1.16 with a much older numpy==1.11 which does not meet minimum requirements for other Python libraries.
+* `pyproj` library version must be kept below version 2.x, as the 2.x series of `pyproj` break `basemap` interaction with the PROJ4 library.
