@@ -147,7 +147,19 @@ pip install --no-cache-dir cartopy
 
 **basemap library**
 
-TBD - for Python 3, basemap requires minimum of version 6.1.0 of proj
+Make sure `PROJ_DIR` and `GEOS_DIR` environment variables have been set as shown above. @medlin01GA has cloned the relevant version of the `basemap` git repository and built it at path `/g/data/ha3/am7399/dev/basemap` on NCI. If you have to rebuild `basemap`, firstly make sure `PROJ_DIR` and `PROJ_LIB` are set to `/g/data/ha3/am7399/local`, then run `python setup.py build` before the `pip install` step below.
+
+To install `basemap` to your Python 3 environment:
+
+1. Make sure you are in your Python 3 virtual environment set up according to the instructions above.
+2. `cd /g/data/ha3/am7399/dev/basemap`
+3. `pip install -e .`
+4. For some reason, for Python 3 setup this manual hack is required to get `basemap` importing correctly:
+   1. `cd ~/venv/py3.6.2/lib/python3.6/site-packages/mpl_toolkits`  <-- NOTE: On VDI, replace "python3.6" here with "python3.5"
+   2. Manually create symbolic link: `ln -s /g/data/ha3/am7399/dev/basemap/lib/mpl_toolkits/basemap basemap`
+5. To test basemap install, change to home directory (`cd ~`), and then verify that the following import works in your Python 3 virtual environment: `from mpl_toolkits.basemap import Basemap`
+
+
 
 ### NCI setup summary
 
