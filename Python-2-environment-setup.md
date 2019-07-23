@@ -28,9 +28,9 @@ module load virtualenv/py2.7
 module load cython/0.24-py2.7
 module load mpi4py/2.0.0-ompi-1.8.4-py2.7
 module load libspatialindex/1.8.5
+module load geos/3.5.0
+module load proj/4.9.3
 module list
-export PROJ_DIR=/g/data/ha3/am7399/local
-export PATH=$PROJ_DIR/bin:$PATH
 source ~/venv/py2.7.11/bin/activate
 ```
 6. Log out of VDI terminal and log in again.
@@ -56,9 +56,9 @@ module load git/2.9.5
 module load gcc/4.9.0
 module load python/2.7.11
 module load mpi4py/2.0.0
+module load geos/3.5.0
+module load proj/4.9.3
 module list
-export PROJ_DIR=/g/data/ha3/am7399/local
-export PATH=$PROJ_DIR/bin:$PATH
 source ~/venv/py2.7.11/bin/activate
 ```
 7. Log out of raijin and log in again.
@@ -98,54 +98,24 @@ pip install --no-cache-dir xarray
 pip install --no-cache-dir shapely
 pip install --no-cache-dir geographiclib
 pip install --no-cache-dir scikit-learn
-```
-
-Further libraries are required in order to use the full capabilities of `hiperseis`, and in particular `basemap`, `geos`, `proj` and `rf` libraries cannot be trivially installed with a single `pip install` command.
-
-**geos library**
-
-@medlin01GA has built this for users operating under project storage code `ha3`. For such users, add the following to your `.bashrc` or `.profile` file:
-```
-export GEOS_DIR=/g/data/ha3/am7399/local
-```
-
-**proj library**
-
-@medlin01GA has built this for users operating under project storage code `ha3`. For such users, add the following to your `.bashrc` or `.profile` file:
-```
-export PROJ_DIR=/g/data/ha3/am7399/local
-export PATH=$PROJ_DIR/bin:$PATH
-```
-
-**rf library**
-
-`rf` depends on `cartopy` which depends on `proj`, so before installing `rf` we make sure `cartopy` is installed. At the command line, make a shell script file containing the following commands:
-```
-if [ -n "$PROJ_DIR" ]; then
-  export PROJ_DIR=/g/data/ha3/am7399/local
-fi
-
-export C_INCLUDE_PATH=$C_INCLUDE_PATH:$PROJ_DIR/include
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PROJ_DIR/lib
-export LD_RUN_PATH=$LD_RUN_PATH:$PROJ_DIR/share
-export LIBRARY_PATH=$LIBRARY_PATH:$PROJ_DIR/lib
-
 pip install --no-cache-dir cartopy
+pip install --no-cache-dir rf
 ```
 
-1. Run the above shell script and verify that `cartopy` installs successfully.
-2. Finally, install `rf` using `pip install --no-cache-dir rf`
+Further libraries are required in order to use the full capabilities of `hiperseis`, in particular `basemap` cannot be trivially installed with a single `pip install` command.
 
 **basemap library**
 
-Make sure `PROJ_DIR` and `GEOS_DIR` environment variables have been set as shown above. @medlin01GA has cloned the relevant version of the `basemap` git repository and built it at path `/g/data/ha3/am7399/dev/basemap` on NCI. If you have to rebuild `basemap`, firstly make sure `PROJ_DIR` and `PROJ_LIB` are set to `/g/data/ha3/am7399/local`, then run `python setup.py build` before the `pip install` step below.
+@medlin01GA has cloned the relevant version of the `basemap` git repository and built it at path `/g/data/ha3/am7399/dev/basemap` on NCI. If you have to rebuild `basemap`, firstly make sure `PROJ_DIR` and `PROJ_LIB` are set to `/g/data/ha3/am7399/local`, then run `python setup.py build` before the `pip install` step below.
 
 To install `basemap` to your Python 2 environment:
 
 1. Make sure you are in your Python 2 virtual environment set up according to the instructions above.
 2. `cd /g/data/ha3/am7399/dev/basemap`
-3. `pip install -e .`
-4. To test basemap install, change to home directory (`cd ~`), and then verify that the following import works in your Python 2 virtual environment: `from mpl_toolkits.basemap import Basemap`
+3. `export GEOS_DIR=$GEOS_ROOT`
+4. `export PROJ_DIR=$PROJ_ROOT`
+5. `pip install -e .` or `python setup.py install`
+6. To test basemap install, change to home directory (`cd ~`), and then verify that the following import works in your Python 2 virtual environment: `from mpl_toolkits.basemap import Basemap`
 
 
 ### NCI setup summary
