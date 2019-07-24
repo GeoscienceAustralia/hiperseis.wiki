@@ -106,7 +106,7 @@ Further libraries are required in order to use the full capabilities of `hiperse
 
 **basemap library**
 
-@medlin01GA has cloned the relevant version of the `basemap` git repository and built it at path `/g/data/ha3/am7399/dev/basemap` on NCI. If you have to rebuild `basemap`, firstly make sure `PROJ_DIR` and `PROJ_LIB` are set to `/g/data/ha3/am7399/local`, then run `python setup.py build` before the `pip install` step below.
+@medlin01GA has cloned the relevant version of the `basemap` git repository and built it at path `/g/data/ha3/am7399/dev/basemap` on NCI. If you have to rebuild `basemap`, perform the optional `python setup.py build` below.
 
 To install `basemap` to your Python 2 environment:
 
@@ -114,9 +114,9 @@ To install `basemap` to your Python 2 environment:
 2. `cd /g/data/ha3/am7399/dev/basemap`
 3. `export GEOS_DIR=$GEOS_ROOT`
 4. `export PROJ_DIR=$PROJ_ROOT`
-5. `pip install -e .` or `python setup.py install`
-6. To test basemap install, change to home directory (`cd ~`), and then verify that the following import works in your Python 2 virtual environment: `from mpl_toolkits.basemap import Basemap`
-
+5. [OPTIONAL, if needed] `python setup.py build`
+6. `pip install -e .` or `python setup.py install`
+7. To test basemap install, change to home directory (`cd ~`), and then verify that the following import works in your Python 2 virtual environment: `from mpl_toolkits.basemap import Basemap`
 
 ### NCI setup summary
 
