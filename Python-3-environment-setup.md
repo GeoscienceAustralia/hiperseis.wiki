@@ -140,6 +140,12 @@ To install `basemap` to your Python 3 environment:
 
 If the above steps succeeded, you should be ready to use Python 3 on NCI with the `hiperseis` library.
 
+-------------------
+
+## Technical Notes
+
+* If you an error like `AttributeError: '_NamespacePath' object has no attribute 'sort'` upon import, then you need to update pip and setuptools: `pip install --upgrade pip setuptools`
+
 ----------------
 
 Last known **VDI** working library set:
