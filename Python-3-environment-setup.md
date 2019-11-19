@@ -119,6 +119,8 @@ Further libraries are required in order to use the full capabilities of `hiperse
 
 **basemap library**
 
+It is preferable to cease using the `basemap` library, as it is [deprecated in favor of `cartopy`](https://matplotlib.org/basemap/). If you still need to install it, then consider the following instructions.
+
 @medlin01GA has cloned the relevant version of the `basemap` git repository and built it at path `/g/data/ha3/am7399/dev/basemap` on NCI. If you have to rebuild `basemap`, perform the optional `python setup.py build` step below.
 
 To install `basemap` to your Python 3 environment:
