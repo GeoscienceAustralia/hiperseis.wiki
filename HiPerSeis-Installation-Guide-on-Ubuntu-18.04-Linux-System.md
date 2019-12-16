@@ -40,20 +40,26 @@ Now,obtain the source code by cloning the HiPerSeis repository
 
 
 
-Setup ellip-corr
+## Setup the package ellip-corr
 
-pip install numpy
-export ELLIPCORR=~/Githubz/hiperseis/ellip-corr
-python setup.py install
-python setup.py test
+See https://github.com/GeoscienceAustralia/ellip-corr 
 
-python seismic/traveltime/test_ellipcorr.py 
+> pip install numpy
+
+> export ELLIPCORR=~/Githubz/hiperseis/ellip-corr
+
+> python setup.py install
+
+> python setup.py test
 
 Install the HiPerSeis
 
 pip install -e .[dev]
 
-This may take a few mintues, as it needs to download and install a lot of dependency packages.
+This may take a few minutes to complete as it needs to download and install a lot of dependency packages.
+
+When the installation is completed, check to see you have many new python packages installed in the virtual environment.
+And then run some test scripts.
 
 
 
