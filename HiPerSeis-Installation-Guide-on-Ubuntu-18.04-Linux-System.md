@@ -1,3 +1,5 @@
+# Create a virtual environment
+
 This guide describes how to install and set up HiPerSeis in a Ubuntu-18.04 Linux Desktop.
 
 There are different ways to setup a development environment for a Python package. Here we recommend to use Python-3 virtual environments.
@@ -28,7 +30,9 @@ And you can see that there are very few packages available at the beginning.
 
 > pip list
 
-Now,obtain the source code by cloning the HiPerSeis repository
+# Obtain the HiPerSeis source code
+
+Initial clone of the HiPerSeis repository
 
 > git clone https://github.com/GeoscienceAustralia/hiperseis.git
 
@@ -38,9 +42,9 @@ Now,obtain the source code by cloning the HiPerSeis repository
 
 > git submodule update
 
+You will have to `git pull` from time to time to ensure the latest code is available locally in your computer.
 
-
-## Setup the package ellip-corr
+# Setup the package ellip-corr
 
 See https://github.com/GeoscienceAustralia/ellip-corr 
 
@@ -52,15 +56,23 @@ See https://github.com/GeoscienceAustralia/ellip-corr
 
 > python setup.py test
 
-Install the HiPerSeis
+# Install the HiPerSeis
 
 pip install -e .[dev]
 
 This may take a few minutes to complete as it needs to download and install a lot of dependency packages.
 
-When the installation is completed, check to see you have many new python packages installed in the virtual environment.
-And then run some test scripts. For example
+# Test the installation
+
+When the installation is completed, run `pip list` to check that numerous python packages are installed in the virtual environment.
+
+Run some test scripts `pytest tests`.
+
+To use the module seismic.traveltime.sort_rays.py, you can do
  
 > export PSTHOME=~/Githubz/hiperseis
 
 > bash seismic/traveltime/test_sort_rays.sh 
+
+
+_Note: This document has been initially tested on part of the system. More details shall be added in the future to make it a more complete and definitive._
