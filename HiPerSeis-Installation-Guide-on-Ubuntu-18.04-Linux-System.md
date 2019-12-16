@@ -59,13 +59,8 @@ pip install -e .[dev]
 This may take a few minutes to complete as it needs to download and install a lot of dependency packages.
 
 When the installation is completed, check to see you have many new python packages installed in the virtual environment.
-And then run some test scripts.
-
-
-
-
-
-Testing 
+And then run some test scripts. For example
  
-export PSTHOME=~/Githubz/hiperseis
-bash seismic/traveltime/test_sort_rays.sh 
+> export PSTHOME=~/Githubz/hiperseis
+
+> bash seismic/traveltime/test_sort_rays.sh 
