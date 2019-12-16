@@ -1,6 +1,6 @@
 This guide describes how to install and set up HiPerSeis in a Ubuntu-18.04 Linux Desktop.
 
-There are different ways to setup a develop environment for a Python package such as HiPerSeis. Here we recommend to use Python-3 virtual environments.
+There are different ways to setup a development environment for a Python package. Here we recommend to use Python-3 virtual environments.
 
 Firstly,make a directory where you would like to store your Python-3 virtual environments.
 
@@ -19,18 +19,26 @@ After the above command has completed, you can begin to use the environment by r
 To make sure that you are in the right virtual environment, check the outputs of the following commands
 
 > which python
+
 > python -V
+
 > which pip
 
-pip list
+And you can see that there are very few packages available at the beginning.
 
-Obtain the source code by cloning the repository
+> pip list
 
-git clone https://github.com/GeoscienceAustralia/hiperseis.git
-cd hiperseis
-git pull
-git submodule init
-git submodule update
+Now,obtain the source code by cloning the HiPerSeis repository
+
+> git clone https://github.com/GeoscienceAustralia/hiperseis.git
+
+> cd hiperseis
+
+> git submodule init
+
+> git submodule update
+
+
 
 Setup ellip-corr
 
