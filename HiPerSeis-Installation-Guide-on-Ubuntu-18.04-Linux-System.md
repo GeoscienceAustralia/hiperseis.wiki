@@ -1,21 +1,27 @@
 This guide describes how to install and set up HiPerSeis in a Ubuntu-18.04 Linux Desktop.
 
-There are different ways to setup a develop environment for a Python package such as HiPerSeis. Here we recommend to use Pythons virtual environments.
+There are different ways to setup a develop environment for a Python package such as HiPerSeis. Here we recommend to use Python-3 virtual environments.
 
-First, decide to make a directory where you would like to store your Python3 virtual environments.
+Firstly,make a directory where you would like to store your Python-3 virtual environments.
 
-Make a directory Py3Venvs in your home:
-mkdir ~/Py3Venvs
+For example, make a directory Py3Venvs in your homedir:
 
-python3 -m venv ~/Py3Venvs/hiperseis
+> mkdir ~/Py3Venvs
 
-source ~/Py3Venvs/hiperseis/bin/activate
+Then,create a virtual environment
 
-Check to make sure you are use the virtualenv
+> python3 -m venv ~/Py3Venvs/hiperseis
 
-which python
-python -V
-which pip
+After the above command has completed, you can begin to use the environment by running the following command: 
+
+> source ~/Py3Venvs/hiperseis/bin/activate
+
+To make sure that you are in the right virtual environment, check the outputs of the following commands
+
+> which python
+> python -V
+> which pip
+
 pip list
 
 Obtain the source code by cloning the repository
