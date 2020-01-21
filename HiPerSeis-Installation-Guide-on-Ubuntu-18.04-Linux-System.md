@@ -18,7 +18,7 @@ After the above command has completed, you can begin to use the environment by r
 
 > source ~/Py3Venvs/hiperseis/bin/activate
 
-To make sure that you are in the right virtual environment, check the outputs of the following commands
+Check the outputs of the following commands, and make sure that they will come from the virtual environment directory ~/Py3Venvs/hiperseis/bin/
 
 > which python
 
