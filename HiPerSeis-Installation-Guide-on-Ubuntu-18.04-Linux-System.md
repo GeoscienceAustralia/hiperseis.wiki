@@ -52,15 +52,21 @@ See https://github.com/GeoscienceAustralia/ellip-corr
 
 > export ELLIPCORR=~/Githubz/hiperseis/ellip-corr
 
+> cd ellip-corr
+
 > python setup.py install
 
 > python setup.py test
 
-# Install the HiPerSeis
+# Install setup the HiPerSeis
+
+First, make sure to have mpi libraries installed: `sudo apt install libopenmpi-dev openmpi*`
+
+Then use the following command to set up hiperseis:
 
 pip install -e .[dev]
 
-This may take a few minutes to complete as it needs to download and install a lot of dependency packages.
+This may take a few minutes to complete as it's going to download and install a number of dependency packages.
 
 # Test the installation
 
