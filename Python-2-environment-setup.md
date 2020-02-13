@@ -1,5 +1,5 @@
-Note:[Python-2 has reached its official End-Of-Life.](https://www.python.org/doc/sunset-python-2/)
-So,[Please use Python-3 first](https://github.com/GeoscienceAustralia/hiperseis/wiki/Python-3-environment-setup) 
+Note:  [Python-2 has reached its official End-Of-Life.](https://www.python.org/doc/sunset-python-2/) 
+So we recommend to use Python-3 first - [See the instructions.](https://github.com/GeoscienceAustralia/hiperseis/wiki/Python-3-environment-setup) 
 ***
 
 # Python 2 setup
