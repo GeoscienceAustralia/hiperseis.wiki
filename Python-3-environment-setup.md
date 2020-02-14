@@ -58,6 +58,7 @@ Start from a fresh login on gadi.nci.org.au
  ```
 export LC_ALL=en_AU.UTF-8
 export LANG=en_AU.UTF-8
+module load openmpi/2.1.6-mt
 module load python3-as-python
 module load hdf5/1.8.21p
 module load geos/3.8.0
