@@ -1,5 +1,6 @@
-Fei Zhang 
-May 2020
+**Fei Zhang**
+
+**May 2020**
 
 This Wiki page describes how to configure, build, install, and test parallel h5py and PyASDF in NCI gadi system.
 
@@ -8,12 +9,14 @@ First you have to login to NCI gadi system. Then following the following procedu
 
 ## Module load NCI provided libraries
 
- module load hdf5/1.10.5p
- module load openmpi/3.1.4
- module load python3/3.7.4
+*  module load hdf5/1.10.5p
+*  module load openmpi/3.1.4
+*  module load python3/3.7.4
 
 fxz547@gadi-login-01 ~ $ module list
+
 Currently Loaded Modulefiles:
+
  1) pbs   2) hdf5/1.10.5p   3) openmpi/3.1.4   4) intel-mkl/2019.3.199   5) python3/3.7.4
 
 
