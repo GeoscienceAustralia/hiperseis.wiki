@@ -1,7 +1,10 @@
-# How to build parallel h5py and PyASDF in NCI gadi system
-
 Fei Zhang 
 May 2020
+
+This Wiki page describes how to configure, build, install, and test parallel h5py and PyASDF in NCI gadi system.
+
+First you have to login to NCI gadi system. Then following the following procedure with some tweaks (such as use the appropriate paths) 
+
 
 ## Module load NCI provided libraries
 
@@ -58,7 +61,6 @@ setup_configure.py
          raise ValueError("HDF5 version string must be in X.Y.Z format")
 
 
-# line 50
      def __init__(self):
          self.hdf5 = os.environ.get('HDF5_DIR')
          self.hdf5_version = os.environ.get('HDF5_VERSION')
