@@ -23,78 +23,51 @@ Currently Loaded Modulefiles:
 ## Create a virtual environment
 
 fxz547@gadi-login-01 ~ $ python3 -m venv ~/VENV/para_h5py
+
 fxz547@gadi-login-01 ~ $ ls VENV/
+
 hiperseis  para_h5py
+
 fxz547@gadi-login-01 ~ $ source ~/VENV/para_h5py/bin/activate
+
 (para_h5py) fxz547@gadi-login-01 ~ $ python3 -V
+
 Python 3.7.4
 
 (para_h5py) fxz547@gadi-login-01 $ pip install numpy mpi4py Cython
-
-(para_h5py) fxz547@gadi-login-01 $ pip list
-Package    Version
----------- -------
-Cython     0.29.17
-mpi4py     3.0.3
-numpy      1.18.3
-pip        19.0.3
-setuptools 40.8.0
 
 
 
 ## Download h5py and tweek as necessary
 
 git clone https://github.com/h5py/h5py 
+
 cd h5py
+
 git checkout 2.10.x
 
 
-## Modify the  setup_configure.py to fix the version letter “p”
+## Modify the  setup_configure.py and setup_build.py to fix the version letter “p”
 
-setup_configure.py
-
-@@ -43,7 +43,7 @@ def validate_version(s):
-     """ Ensure that s contains an X.Y.Z format version string, or ValueError.
-     """
-     try:
--        tpl = tuple(int(x) for x in s.split('.'))
-+        tpl = tuple(int(x) for x in s.replace('p', '').split('.'))
-         if len(tpl) != 3: raise ValueError
-     except Exception:
-         raise ValueError("HDF5 version string must be in X.Y.Z format")
-
-
-     def __init__(self):
-         self.hdf5 = os.environ.get('HDF5_DIR')
-         self.hdf5_version = os.environ.get('HDF5_VERSION')
-+        self.hdf5_version = self.hdf5_version.replace('p', '')
-         self.mpi = os.environ.get('HDF5_MPI') == "ON"
+**setup_configure.py**
 
 AND 
+
 setup_build.py
-
-@@ -196,7 +196,7 @@ DEF COMPLEX256_SUPPORT = %(complex256_support)s
-                 s %= {
-                     'mpi': bool(config.mpi),
-                     'mpi4py_v2': bool(v2),
--                    'version': tuple(int(x) for x in config.hdf5_version.split('.')),
-+                    'version': tuple(int(x) for x in config.hdf5_version.replace('p', '').split('.')),
-                     'complex256_support': hasattr(numpy, 'complex256')
-                 }
-                 s = s.encode('utf-8')
-
 
 
 
 ## SymLink the HDF5-Parallel binary libs which are required by h5py
 
 (para_h5py) fxz547@gadi-login-01 ~/VENV $ mkdir mapdir_libhdf5
-(para_h5py) fxz547@gadi-login-01 ~/VENV $ cd mapdir_libhdf5/
-ln -s /apps/hdf5/1.10.5p/bin bin
-ln -s /apps/hdf5/1.10.5p/include include
-ln -s /apps/hdf5/1.10.5p/lib/ompi3 lib
 
-Configure Build and Install H5py
+(para_h5py) fxz547@gadi-login-01 ~/VENV $ cd mapdir_libhdf5/
+
+* ln -s /apps/hdf5/1.10.5p/bin bin
+* ln -s /apps/hdf5/1.10.5p/include include
+* ln -s /apps/hdf5/1.10.5p/lib/ompi3 lib
+
+## Configure Build and Install H5py
 
 (para_h5py) fxz547@gadi-login-01 ~/VENV/mapdir_libhdf5 $ cd ~/github/h5py/
 (para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py configure --mpi --hdf5=/home/547/fxz547/VENV/mapdir_libhdf5
