@@ -94,7 +94,7 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 ### h5py unit-testing
 `(para_h5py) fxz547@gadi-login-01 ~/github $ python3 -c "import h5py; h5py.run_tests()"`
 
-> =============== 527 passed, 20 skipped, 3 xfailed, 1 warning in 35.33s ===========
+> ===== 527 passed, 20 skipped, 3 xfailed, 1 warning in 35.33s ===========
 
 ### Test the h5py parallel-writer into a single.hdf5 
 
@@ -104,7 +104,7 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 `(para_h5py) fxz547@gadi-login-01 ~/github $ python -m pyasdf.tests`
 
-> ======================== 97 passed in 13.85s ========================
+> ======  97 passed in 13.85s ===============
 
 `(para_h5py) fxz547@gadi-login-01 ~/github $  python3 -c "import pyasdf; pyasdf.print_sys_info()"`
 
