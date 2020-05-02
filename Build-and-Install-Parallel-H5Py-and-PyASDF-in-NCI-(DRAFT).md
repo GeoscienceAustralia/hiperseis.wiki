@@ -94,217 +94,25 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 ## Installation Testings
 
 
+(para_h5py) fxz547@gadi-login-01 ~/github $ python3 -c "import h5py; h5py.run_tests()"
+
+> =============== 527 passed, 20 skipped, 3 xfailed, 1 warning in 35.33s ===========
+
+
 (para_h5py) fxz547@gadi-login-01 ~/github $  python3 -c "import pyasdf; pyasdf.print_sys_info()"
 
-* pyasdf version 0.6.1
+`pyasdf version 0.6.1`
 
-* HDF5 version 1.10.5, h5py version: 2.10.0
-* MPI: Open MPI, version: 3.1.4, mpi4py version: 3.0.3
-*** Parallel I/O support: True**
+`HDF5 version 1.10.5, h5py version: 2.10.0`
+
+`MPI: Open MPI, version: 3.1.4, mpi4py version: 3.0.3`
+
+ `**Parallel I/O support: True**`
 
 
 (para_h5py) fxz547@gadi-login-01 ~/github $ python -m pyasdf.tests
 
-> ============================= 97 passed in 13.85s ========================
-
-
-(para_h5py) fxz547@gadi-login-01 ~/github $ python3
-Python 3.7.4 (default, Nov  6 2019, 12:34:08)
-[GCC 8.2.1 20180905 (Red Hat 8.2.1-3)] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import h5py
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
-
-  Local host:   gadi-login-01
-  Local device: mlx5_0
---------------------------------------------------------------------------
->>> h5py.run_tests()
-=============================================== test session starts ===============================================
-platform linux -- Python 3.7.4, pytest-5.4.1, py-1.8.1, pluggy-0.13.1
-rootdir: /home/547/fxz547/github/h5py, inifile: pytest.ini
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
-
-  Local host:   gadi-login-01
-  Local device: mlx5_0
---------------------------------------------------------------------------
-collected 553 items
-
-h5py/tests/test_attribute_create.py ....                                                                    [  0%]
-h5py/tests/test_attrs.py ................s                                                                  [  3%]
-h5py/tests/test_attrs_data.py ....................                                                          [  7%]
-h5py/tests/test_base.py .....                                                                               [  8%]
-h5py/tests/test_completions.py ..                                                                           [  8%]
-h5py/tests/test_dataset.py .........x.................................................................x.... [ 23%]
-.......................                                                                                     [ 27%]
-h5py/tests/test_dataset_getitem.py .................................................x...................... [ 40%]
-..............                                                                                              [ 42%]
-h5py/tests/test_dataset_swmr.py ssss..........                                                              [ 45%]
-h5py/tests/test_datatype.py ..                                                                              [ 45%]
-h5py/tests/test_deprecation.py .                                                                            [ 45%]
-h5py/tests/test_dimension_scales.py ....s................                                                   [ 49%]
-h5py/tests/test_dims_dimensionproxy.py .                                                                    [ 49%]
-h5py/tests/test_dtype.py ................ssss                                                               [ 53%]
-h5py/tests/test_errors.py F..                                                                               [ 54%]
-h5py/tests/test_file.py ..................ssss..............................                                [ 63%]
-h5py/tests/test_file2.py .................                                                                  [ 66%]
-h5py/tests/test_file_image.py ..                                                                            [ 66%]
-h5py/tests/test_filters.py ...                                                                              [ 67%]
-h5py/tests/test_group.py .................................ssssss........................................... [ 82%]
-........                                                                                                    [ 83%]
-h5py/tests/test_h5.py .....                                                                                 [ 84%]
-h5py/tests/test_h5d_direct_chunk.py ....                                                                    [ 85%]
-h5py/tests/test_h5f.py .....                                                                                [ 86%]
-h5py/tests/test_h5p.py ........                                                                             [ 87%]
-h5py/tests/test_h5pl.py ......                                                                              [ 88%]
-h5py/tests/test_h5t.py ....                                                                                 [ 89%]
-h5py/tests/test_objects.py ...                                                                              [ 90%]
-h5py/tests/test_selections.py ....                                                                          [ 90%]
-h5py/tests/test_slicing.py ........................                                                         [ 95%]
-h5py/tests/test_threads.py ..                                                                               [ 95%]
-h5py/tests/test_vds/test_highlevel_vds.py ......                                                            [ 96%]
-h5py/tests/test_vds/test_lowlevel_vds.py ...                                                                [ 97%]
-h5py/tests/test_vds/test_virtual_source.py ................                                                 [100%]
-
-==================================================== FAILURES =====================================================
-______________________________________________ test_unsilence_errors ______________________________________________
-
-tmp_path = PosixPath('/scratch/ha3/fxz547/tmp/pytest-of-fxz547/pytest-2/test_unsilence_errors0')
-capfd = <_pytest.capture.CaptureFixture object at 0x7ff3fd88bf90>
-
-    def test_unsilence_errors(tmp_path, capfd):
-        """Chech that HDF5 errors can be mute/unmute from h5py"""
-        filename = tmp_path / 'test.h5'
-
-        # Unmute HDF5 errors
-        try:
-            h5py._errors.unsilence_errors()
-
-            _access_not_existing_object(filename)
-            captured = capfd.readouterr()
->           assert captured.err != ''
-E           AssertionError: assert '' != ''
-E            +  where '' = CaptureResult(out='', err='').err
-
-../VENV/para_h5py/lib/python3.7/site-packages/h5py-2.10.0-py3.7-linux-x86_64.egg/h5py/tests/test_errors.py:37: AssertionError
-================================================ warnings summary =================================================
-tests/test_dataset_getitem.py::Test1DZeroFloat::test_mask
-  /home/547/fxz547/VENV/para_h5py/lib/python3.7/site-packages/h5py-2.10.0-py3.7-linux-x86_64.egg/h5py/_hl/dataset.py:533: DeprecationWarning: The truth value of an empty array is ambiguous. Returning False, but in future this will result in an error. Use `array.size > 0` to check that an array is not empty.
-    if args == (Ellipsis,) or args == tuple():
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
-============================================= short test summary info =============================================
-FAILED h5py/tests/test_errors.py::test_unsilence_errors - AssertionError: assert '' != ''
-======================== 1 failed, 529 passed, 20 skipped, 3 xfailed, 1 warning in 15.67s =========================
-
-
-(para_h5py) fxz547@gadi-login-02 /g/data/ha3/Passive/Software $ python3 -c "import pyasdf; pyasdf.print_sys_info()"
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
-
-  Local host:   gadi-login-02
-  Local device: mlx5_0
---------------------------------------------------------------------------
-pyasdf version 0.6.1
-===============================================================================
-CPython 3.7.4, compiler: GCC 8.2.1 20180905 (Red Hat 8.2.1-3)
-Linux 4.18.0-147.5.1.el8.nci.x86_64 64bit
-Machine: x86_64, Processor: x86_64 with 48 cores
-===============================================================================
-HDF5 version 1.10.5, h5py version: 2.10.0
-MPI: Open MPI, version: 3.1.4, mpi4py version: 3.0.3
-Parallel I/O support: True
-Problematic multiprocessing: None
-===============================================================================
-Other_modules:
-	dill: 0.3.1.1
-	lxml: 4.5.0
-	numpy: 1.18.3
-	obspy: 1.2.1
-	prov: 1.5.3
-	scipy: 1.4.1
-(para_h5py) fxz547@gadi-login-02 /g/data/ha3/Passive/Software $ python -m pyasdf.tests
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
-
-  Local host:   gadi-login-02
-  Local device: mlx5_0
---------------------------------------------------------------------------
-=========================================================== test session starts ===========================================================
-platform linux -- Python 3.7.4, pytest-5.4.1, py-1.8.1, pluggy-0.13.1
-rootdir: /g/data/ha3/Passive/Software
-collected 97 items                                                                                                                        
-
-VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_asdf_data_set.py ..................................................... [ 54%]
-......................                                                                                                              [ 77%]
-VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_inventory_utils.py ....                                                [ 81%]
-VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_query.py ............                                                  [ 93%]
-VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_scripts.py ..                                                          [ 95%]
-VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_utils.py ....                                                          [100%]
-================= 97 passed in 27.57s ===========================================================
-(para_h5py) fxz547@gadi-login-02 /g/data/ha3/Passive/Software $ python3
-Python 3.7.4 (default, Nov  6 2019, 12:34:08) 
-[GCC 8.2.1 20180905 (Red Hat 8.2.1-3)] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import h5py
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
-
-  Local host:   gadi-login-02
-  Local device: mlx5_0
---------------------------------------------------------------------------
->>> h5py.run_tests()
-=========================================================== test session starts ===========================================================
-platform linux -- Python 3.7.4, pytest-5.4.1, py-1.8.1, pluggy-0.13.1
-rootdir: /g/data/ha3/Passive/Software/h5py, inifile: pytest.ini
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
-
-  Local host:   gadi-login-02
-  Local device: mlx5_0
---------------------------------------------------------------------------
-collected 550 items                                                                                                                       
-
-h5py/tests/test_attribute_create.py ....                                                                                            [  0%]
-h5py/tests/test_attrs.py ................s                                                                                          [  3%]
-h5py/tests/test_attrs_data.py ....................                                                                                  [  7%]
-h5py/tests/test_base.py .....                                                                                                       [  8%]
-h5py/tests/test_completions.py ..                                                                                                   [  8%]
-h5py/tests/test_dataset.py .........x.................................................................x...........................  [ 27%]
-h5py/tests/test_dataset_getitem.py .................................................x....................................           [ 43%]
-h5py/tests/test_dataset_swmr.py ssss..........                                                                                      [ 45%]
-h5py/tests/test_datatype.py ..                                                                                                      [ 46%]
-h5py/tests/test_deprecation.py .                                                                                                    [ 46%]
-h5py/tests/test_dimension_scales.py ....s................                                                                           [ 50%]
-h5py/tests/test_dims_dimensionproxy.py .                                                                                            [ 50%]
-h5py/tests/test_dtype.py ................ssss                                                                                       [ 53%]
-h5py/tests/test_file.py ..................ssss..............................                                                        [ 63%]
-h5py/tests/test_file2.py .................                                                                                          [ 66%]
-h5py/tests/test_file_image.py ..                                                                                                    [ 66%]
-h5py/tests/test_filters.py ...                                                                                                      [ 67%]
-h5py/tests/test_group.py .................................ssssss...................................................                 [ 83%]
-h5py/tests/test_h5.py .....                                                                                                         [ 84%]
-h5py/tests/test_h5d_direct_chunk.py ....                                                                                            [ 85%]
-h5py/tests/test_h5f.py .....                                                                                                        [ 86%]
-h5py/tests/test_h5p.py ........                                                                                                     [ 87%]
-h5py/tests/test_h5pl.py ......                                                                                                      [ 88%]
-h5py/tests/test_h5t.py ....                                                                                                         [ 89%]
-h5py/tests/test_objects.py ...                                                                                                      [ 90%]
-h5py/tests/test_selections.py ....                                                                                                  [ 90%]
-h5py/tests/test_slicing.py ........................                                                                                 [ 95%]
-h5py/tests/test_threads.py ..                                                                                                       [ 95%]
-h5py/tests/test_vds/test_highlevel_vds.py ......                                                                                    [ 96%]
-h5py/tests/test_vds/test_lowlevel_vds.py ...                                                                                        [ 97%]
-h5py/tests/test_vds/test_virtual_source.py ................                                                                         [100%]
-
-============================================================ warnings summary =============================================================
-tests/test_dataset_getitem.py::Test1DZeroFloat::test_mask
-  /g/data/ha3/Passive/Software/VENV/para_h5py/lib/python3.7/site-packages/h5py-2.10.0-py3.7-linux-x86_64.egg/h5py/_hl/dataset.py:533: DeprecationWarning: The truth value of an empty array is ambiguous. Returning False, but in future this will result in an error. Use `array.size > 0` to check that an array is not empty.
-    if args == (Ellipsis,) or args == tuple():
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
-=============== 527 passed, 20 skipped, 3 xfailed, 1 warning in 35.33s ===========
+> ======================== 97 passed in 13.85s ========================
 
 
 Test the h5py parallel-writer into a single.hdf5 
