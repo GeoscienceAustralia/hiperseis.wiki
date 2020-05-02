@@ -116,11 +116,11 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 `MPI: Open MPI, version: 3.1.4, mpi4py version: 3.0.3`
 
- `**Parallel I/O support: True**`
+`Parallel I/O support:` **True**
 
 
 ## Integration Testings
 
-* Test parallel picker 
+* Test parallel MPI phase picker using P[PBS job script](https://github.com/GeoscienceAustralia/hiperseis/tree/develop/seismic/pick_harvester)
 * Test ASDF file writer by multiple processors
 
