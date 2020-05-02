@@ -47,13 +47,13 @@ cd h5py
 git checkout 2.10.x
 
 
-## Modify the  setup_configure.py and setup_build.py to fix the version letter “p”
+## Modify the  setup_configure.py and setup_build.py to fix the HDF5 version letter “p”
 
 **setup_configure.py**
 
 AND 
 
-setup_build.py
+**setup_build.py**
 
 
 
@@ -70,86 +70,24 @@ setup_build.py
 ## Configure Build and Install H5py
 
 (para_h5py) fxz547@gadi-login-01 ~/VENV/mapdir_libhdf5 $ cd ~/github/h5py/
+
 (para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py configure --mpi --hdf5=/home/547/fxz547/VENV/mapdir_libhdf5
-running configure
-********************************************************************************
-                       Summary of the h5py configuration
 
-    Path to HDF5: '/home/547/fxz547/VENV/mapdir_libhdf5'
-    HDF5 Version: '1.10.5'
-     MPI Enabled: True
-Rebuild Required: True
 
-********************************************************************************
 (para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py build
 
-This will take a couple of minutes to complete…… a lot of screen messages, warnings
+_This will take a couple of minutes to complete…… a lot of screen messages, warnings_
 
 (para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $  python3 setup.py install
-…….
-A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/
-…………………...
 
-(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ pip list
-Package    Version
----------- -------
-Cython     0.29.17
-h5py       2.10.0
-mpi4py     3.0.3
-numpy      1.18.3
-pip        19.0.3
-setuptools 40.8.0
-six        1.14.0
-Install PYASDF and PYTEST
+_A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
+
+
+## Install PYASDF and PYTEST
 
 (para_h5py) fxz547@gadi-login-01 ~/github $ pip install pyasdf
 
 (para_h5py) fxz547@gadi-login-01 ~/github $ pip install pytest
-
-
-(para_h5py) fxz547@gadi-login-01 ~/github $ pip list
-Package            Version
------------------- ----------
-attrs              19.3.0
-certifi            2020.4.5.1
-chardet            3.0.4
-colorama           0.4.3
-cycler             0.10.0
-Cython             0.29.17
-decorator          4.4.2
-dill               0.3.1.1
-future             0.18.2
-h5py               2.10.0
-idna               2.9
-importlib-metadata 1.6.0
-isodate            0.6.0
-kiwisolver         1.2.0
-lxml               4.5.0
-matplotlib         3.2.1
-more-itertools     8.2.0
-mpi4py             3.0.3
-networkx           2.4
-numpy              1.18.3
-obspy              1.2.1
-packaging          20.3
-pip                19.0.3
-pluggy             0.13.1
-prov               1.5.3
-py                 1.8.1
-pyasdf             0.6.1
-pyparsing          2.4.7
-pytest             5.4.1
-python-dateutil    2.8.1
-rdflib             5.0.0
-requests           2.23.0
-scipy              1.4.1
-setuptools         40.8.0
-six                1.14.0
-SQLAlchemy         1.3.16
-urllib3            1.25.9
-wcwidth            0.1.9
-zipp               3.1.0
-
 
 
 
@@ -157,53 +95,17 @@ zipp               3.1.0
 
 
 (para_h5py) fxz547@gadi-login-01 ~/github $  python3 -c "import pyasdf; pyasdf.print_sys_info()"
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
 
-  Local host:   gadi-login-01
-  Local device: mlx5_0
---------------------------------------------------------------------------
-pyasdf version 0.6.1
-===============================================================================
-CPython 3.7.4, compiler: GCC 8.2.1 20180905 (Red Hat 8.2.1-3)
-Linux 4.18.0-147.5.1.el8.nci.x86_64 64bit
-Machine: x86_64, Processor: x86_64 with 48 cores
-===============================================================================
-HDF5 version 1.10.5, h5py version: 2.10.0
-MPI: Open MPI, version: 3.1.4, mpi4py version: 3.0.3
-Parallel I/O support: True
-Problematic multiprocessing: None
-===============================================================================
-Other_modules:
-        dill: 0.3.1.1
-        lxml: 4.5.0
-        numpy: 1.18.3
-        obspy: 1.2.1
-        prov: 1.5.3
-        scipy: 1.4.1
+* pyasdf version 0.6.1
 
+* HDF5 version 1.10.5, h5py version: 2.10.0
+* MPI: Open MPI, version: 3.1.4, mpi4py version: 3.0.3
+*** Parallel I/O support: True**
 
 
 (para_h5py) fxz547@gadi-login-01 ~/github $ python -m pyasdf.tests
---------------------------------------------------------------------------
-WARNING: There was an error initializing an OpenFabrics device.
 
-  Local host:   gadi-login-01
-  Local device: mlx5_0
---------------------------------------------------------------------------
-=============================================== test session starts ===============================================
-platform linux -- Python 3.7.4, pytest-5.4.1, py-1.8.1, pluggy-0.13.1
-rootdir: /home/547/fxz547
-collected 97 items
-
-../VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_asdf_data_set.py .......................... [ 26%]
-.................................................                                                           [ 77%]
-../VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_inventory_utils.py ....                     [ 81%]
-../VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_query.py ............                       [ 93%]
-../VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_scripts.py ..                               [ 95%]
-../VENV/para_h5py/lib/python3.7/site-packages/pyasdf/tests/test_utils.py ....                               [100%]
-
-=============================== 97 passed in 13.85s ========================
+> ============================= 97 passed in 13.85s ========================
 
 
 (para_h5py) fxz547@gadi-login-01 ~/github $ python3
