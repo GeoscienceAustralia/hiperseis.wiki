@@ -61,7 +61,9 @@ AND
 `(para_h5py) fxz547@gadi-login-01 ~/VENV $ cd mapdir_libhdf5/`
 
 `ln -s /apps/hdf5/1.10.5p/bin bin`
+
 `ln -s /apps/hdf5/1.10.5p/include include`
+
 `ln -s /apps/hdf5/1.10.5p/lib/ompi3 lib`
 
 ## Configure Build and Install H5py
@@ -71,27 +73,26 @@ AND
 _(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py configure --mpi --hdf5=/home/547/fxz547/VENV/mapdir_libhdf5_
 
 
-(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py build
+`(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py build`
 
 _This will take a couple of minutes to complete…… a lot of screen messages, warnings_
 
-(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $  python3 setup.py install
+`(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $  python3 setup.py install`
 
 _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 
 ## Install PYASDF and PYTEST
 
-(para_h5py) fxz547@gadi-login-01 ~/github $ pip install pyasdf
+`(para_h5py) fxz547@gadi-login-01 ~/github $ pip install pyasdf`
 
-(para_h5py) fxz547@gadi-login-01 ~/github $ pip install pytest
-
+`(para_h5py) fxz547@gadi-login-01 ~/github $ pip install pytest`
 
 
 ## Installation Testings
 
 ### h5py unit-testing
-(para_h5py) fxz547@gadi-login-01 ~/github $ python3 -c "import h5py; h5py.run_tests()"
+`(para_h5py) fxz547@gadi-login-01 ~/github $ python3 -c "import h5py; h5py.run_tests()"`
 
 > =============== 527 passed, 20 skipped, 3 xfailed, 1 warning in 35.33s ===========
 
@@ -101,11 +102,11 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 ### PyASDF unit-testings 
 
-(para_h5py) fxz547@gadi-login-01 ~/github $ python -m pyasdf.tests
+`(para_h5py) fxz547@gadi-login-01 ~/github $ python -m pyasdf.tests`
 
 > ======================== 97 passed in 13.85s ========================
 
-(para_h5py) fxz547@gadi-login-01 ~/github $  python3 -c "import pyasdf; pyasdf.print_sys_info()"
+`(para_h5py) fxz547@gadi-login-01 ~/github $  python3 -c "import pyasdf; pyasdf.print_sys_info()"`
 
 `pyasdf version 0.6.1`
 
