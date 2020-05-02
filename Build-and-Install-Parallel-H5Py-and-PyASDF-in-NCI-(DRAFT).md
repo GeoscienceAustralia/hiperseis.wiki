@@ -108,13 +108,7 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 `(para_h5py) fxz547@gadi-login-01 ~/github $  python3 -c "import pyasdf; pyasdf.print_sys_info()"`
 
-`pyasdf version 0.6.1`
-
-`HDF5 version 1.10.5, h5py version: 2.10.0`
-
-`MPI: Open MPI, version: 3.1.4, mpi4py version: 3.0.3`
-
-`Parallel I/O support:` **True**
+* Parallel I/O support: **True**
 
 
 ## Integration Testings
