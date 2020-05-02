@@ -23,27 +23,26 @@ First you have to login to NCI gadi system. Then following the following procedu
 
 `fxz547@gadi-login-01 ~ $ python3 -m venv ~/VENV/para_h5py`
 
-fxz547@gadi-login-01 ~ $ ls VENV/
+`fxz547@gadi-login-01 ~ $ ls VENV/`
 
 hiperseis  para_h5py
 
-fxz547@gadi-login-01 ~ $ source ~/VENV/para_h5py/bin/activate
+`fxz547@gadi-login-01 ~ $ source ~/VENV/para_h5py/bin/activate`
 
-(para_h5py) fxz547@gadi-login-01 ~ $ python3 -V
+`(para_h5py) fxz547@gadi-login-01 ~ $ python3 -V`
 
 Python 3.7.4
 
-(para_h5py) fxz547@gadi-login-01 $ pip install numpy mpi4py Cython
+`(para_h5py) fxz547@gadi-login-01 $ pip install numpy mpi4py Cython`
 
 
+## Download h5py stable version release and tweak if necessary
 
-## Download h5py and tweek as necessary
+`git clone https://github.com/h5py/h5py`
 
-git clone https://github.com/h5py/h5py 
+`cd h5py`
 
-cd h5py
-
-git checkout 2.10.x
+`git checkout 2.10.x`
 
 
 ## Modify the  setup_configure.py and setup_build.py to fix the HDF5 version letter “p”
@@ -55,22 +54,21 @@ AND
 **setup_build.py**
 
 
+## SymLink the HDF5-Parallel binary libs which are required by h5py-building
 
-## SymLink the HDF5-Parallel binary libs which are required by h5py
+`(para_h5py) fxz547@gadi-login-01 ~/VENV $ mkdir mapdir_libhdf5`
 
-(para_h5py) fxz547@gadi-login-01 ~/VENV $ mkdir mapdir_libhdf5
+`(para_h5py) fxz547@gadi-login-01 ~/VENV $ cd mapdir_libhdf5/`
 
-(para_h5py) fxz547@gadi-login-01 ~/VENV $ cd mapdir_libhdf5/
-
-* ln -s /apps/hdf5/1.10.5p/bin bin
-* ln -s /apps/hdf5/1.10.5p/include include
-* ln -s /apps/hdf5/1.10.5p/lib/ompi3 lib
+`ln -s /apps/hdf5/1.10.5p/bin bin`
+`ln -s /apps/hdf5/1.10.5p/include include`
+`ln -s /apps/hdf5/1.10.5p/lib/ompi3 lib`
 
 ## Configure Build and Install H5py
 
-(para_h5py) fxz547@gadi-login-01 ~/VENV/mapdir_libhdf5 $ cd ~/github/h5py/
+`(para_h5py) fxz547@gadi-login-01 ~/VENV/mapdir_libhdf5 $ cd ~/github/h5py/`
 
-(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py configure --mpi --hdf5=/home/547/fxz547/VENV/mapdir_libhdf5
+_(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py configure --mpi --hdf5=/home/547/fxz547/VENV/mapdir_libhdf5_
 
 
 (para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py build
