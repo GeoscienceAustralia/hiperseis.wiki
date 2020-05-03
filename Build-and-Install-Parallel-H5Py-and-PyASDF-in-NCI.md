@@ -24,9 +24,6 @@ Then run through the following procedure with some tweaks if necessary (such as 
 
 `fxz547@gadi-login-01 ~ $ python3 -m venv ~/VENV/para_h5py`
 
-`fxz547@gadi-login-01 ~ $ ls VENV/`
-
-hiperseis  para_h5py
 
 `fxz547@gadi-login-01 ~ $ source ~/VENV/para_h5py/bin/activate`
 
