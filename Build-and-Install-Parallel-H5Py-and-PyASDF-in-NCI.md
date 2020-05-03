@@ -4,8 +4,8 @@
 
 This Wiki page describes how to configure, build, install, and test parallel h5py and PyASDF in NCI gadi system.
 
-First, login to NCI gadi system. 
-Then, run through the following procedure with some tweaks if necessary (such as use appropriate paths) 
+First login to NCI gadi system. 
+Then run through the following procedure with some tweaks if necessary (such as use appropriate paths) 
 
 ## Load NCI-provided Modules
 
