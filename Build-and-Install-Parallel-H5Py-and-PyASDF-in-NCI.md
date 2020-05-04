@@ -68,8 +68,7 @@ AND
 
 `(para_h5py) fxz547@gadi-login-01 ~/VENV/mapdir_libhdf5 $ cd ~/github/h5py/`
 
-_(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py configure --mpi --hdf5=/home/547/fxz547/VENV/mapdir_libhdf5_
-
+`(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py configure --mpi --hdf5=/home/547/fxz547/VENV/mapdir_libhdf5`
 
 `(para_h5py) fxz547@gadi-login-01 ~/github/h5py (2.10.x) $ python3 setup.py build`
 
