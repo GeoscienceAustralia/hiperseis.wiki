@@ -121,7 +121,8 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 ## Dependency Diagram
 
-This diagram can be useful to understand the installation order, basically working from the bottom up from the least dependent to the most dependent (in this case, netCDF4 and pyasdf).
+Finally, to help user to understand the installation order a diagram is shown below.
+Basically one needs to work from the bottom up to the top library PyASDF
 
 
 [[/images/h5py_pyasdf_dependency_diagram.png |Libraries and Packages Relationship]]
