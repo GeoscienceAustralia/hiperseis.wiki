@@ -34,7 +34,7 @@ Python 3.7.4
 `(para_h5py) fxz547@gadi-login-01 $ pip install numpy mpi4py Cython`
 
 
-## Download h5py stable version release and tweak if necessary
+## Download h5py stable version
 
 `git clone https://github.com/h5py/h5py`
 
@@ -45,11 +45,18 @@ Python 3.7.4
 
 ## Modify the  setup_configure.py and setup_build.py to fix the HDF5 version letter “p”
 
-**setup_configure.py**
+**setup_configure.py** at line 46
+> replace this line:        tpl = tuple(int(x) for x in s.split('.'))
+>
+> by this line:             tpl = tuple(int(x) for x in s.replace('p', '').split('.'))  
 
 AND 
 
-**setup_build.py**
+**setup_build.py** at line 196
+> replace this line               'version': tuple(int(x) for x in config.hdf5_version.split('.')),
+>
+> by this line                    'version': tuple(int(x) for x in config.hdf5_version.replace('p', '').split('.')),
+
 
 
 ## SymLink the HDF5-Parallel binary libs which are required by h5py-building
