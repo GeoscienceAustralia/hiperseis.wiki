@@ -52,14 +52,14 @@ Python 3.7.4
 
 AND 
 
-**setup_build.py** at line 196
+**setup_build.py** at line 199
 > replace this line               'version': tuple(int(x) for x in config.hdf5_version.split('.')),
 >
 > by this line                    'version': tuple(int(x) for x in config.hdf5_version.replace('p', '').split('.')),
 
 
 
-## SymLink the HDF5-Parallel binary libs which are required by h5py-building
+## SymLink the HDF5-Parallel binary libs to facilitate h5py-building
 
 `(para_h5py) fxz547@gadi-login-01 ~/VENV $ mkdir mapdir_libhdf5`
 
@@ -100,9 +100,9 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 > ===== 527 passed, 20 skipped, 3 xfailed, 1 warning in 35.33s ===========
 
-### Test the h5py parallel-writer into a single.hdf5 
+### Test the h5py parallel-writer into a single hdf5 file 
 
-> See the demo2.py in http://docs.h5py.org/en/stable/mpi.html
+> Run through the demo2.py as provided in http://docs.h5py.org/en/stable/mpi.html
 
 ### PyASDF unit-testings 
 
@@ -117,6 +117,10 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 ## Integration Testings
 
-* Test parallel MPI phase picker using P[PBS job script](https://github.com/GeoscienceAustralia/hiperseis/tree/develop/seismic/pick_harvester)
-* Test ASDF file writer by multiple processors
+* Test parallel MPI phase picker using [PBS job script](https://github.com/GeoscienceAustralia/hiperseis/tree/develop/seismic/pick_harvester)
+
+## Dependency Diagram
+
+This diagram helps user to understand the dependency of the various libraries
+
 
