@@ -121,6 +121,7 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 ## Dependency Diagram
 
-This diagram helps user to understand the dependency of the various libraries
+This diagram can be useful to understand the installation order, basically working from the bottom up from the least dependent to the most dependent (in this case, netCDF4 and pyasdf).
 
 
+![Relationship](https://github.com/GeoscienceAustralia/hiperseis/wiki/)
