@@ -121,7 +121,7 @@ _A lot of file copying into VENV/para_h5py/lib/python3.7/site-packages/_
 
 ## Dependency Diagram
 
-To help user to understand the general installation order of the various libraries, we provide a diagram is shown below.
+To help to understand the general installation order of the various libraries, we provide a diagram as shown below.
 Basically one needs to work from the bottom up to the top library PyASDF.
 
 
