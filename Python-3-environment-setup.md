@@ -87,7 +87,7 @@ pip install --no-cache-dir obspy toeplitz netcdf4 mpi4py h5py obspyh5
 pip install --no-cache-dir pathlib2 pyasdf pytz tqdm Rtree
 pip install --no-cache-dir requests requests-mock tables ujson xarray
 pip install --no-cache-dir scikit-learn
-pip install --no-cache shapely --no-binary shapely
+pip install --no-cache-dir shapely --no-binary shapely
 pip install --no-cache-dir geographiclib
 pip install --no-cache-dir cartopy
 pip install --no-cache-dir rf==0.8.0
