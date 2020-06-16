@@ -75,7 +75,8 @@ source ~/venv/py3.6/bin/activate
 2. It is a good idea to verify you are seeing the correct versions of `python` and `pip`. Confirm that `which python` and `which pip` return paths to your `venv/py3.6/bin` folder.
 3. It is suggested at first to update `pip` using `pip install --upgrade pip`.
 4. For installing subsequent libraries using `pip`, it is highly recommended to always use the `--no-cache-dir` option to prevent `pip` from locally caching library downloads, as this can use up a lot of the very limited user home directory disk quota.
-5. This is not necessarily an exhaustive list of packages to install and the user should check the `requirements.txt` files in modules of the `hiperseis` library.  `pip install` the following packages (doing them a few at a time can make it easier to build up your environment incrementally and isolate installation problems more easily):
+5. Note that `shapely` needs to be installed as `--no-binary` to make sure it builds against the loaded version of the GEOS library (see below list of pip install commands).
+6. This is not necessarily an exhaustive list of packages to install and the user should check the `requirements.txt` files in modules of the `hiperseis` library.  `pip install` the following packages (doing them a few at a time can make it easier to build up your environment incrementally and isolate installation problems more easily):
 ```
 pip install --no-cache-dir numpy pandas click scipy
 pip install --no-cache-dir Cython
@@ -85,7 +86,9 @@ pip install --no-cache-dir fastdtw matplotlib
 pip install --no-cache-dir obspy toeplitz netcdf4 mpi4py h5py obspyh5
 pip install --no-cache-dir pathlib2 pyasdf pytz tqdm Rtree
 pip install --no-cache-dir requests requests-mock tables ujson xarray
-pip install --no-cache-dir scikit-learn shapely geographiclib
+pip install --no-cache-dir scikit-learn
+pip install --no-cache shapely --no-binary shapely
+pip install --no-cache-dir geographiclib
 pip install --no-cache-dir cartopy
 pip install --no-cache-dir rf==0.8.0
 pip install --no-cache-dir joblib sortedcontainers ordered-set psutil pyyaml
