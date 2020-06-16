@@ -89,7 +89,7 @@ pip install --no-cache-dir requests requests-mock tables ujson xarray
 pip install --no-cache-dir scikit-learn
 pip install --no-cache-dir shapely --no-binary shapely
 pip install --no-cache-dir geographiclib
-pip install --no-cache-dir cartopy
+pip install --no-cache-dir cartopy>=0.18.0
 pip install --no-cache-dir rf==0.8.0
 pip install --no-cache-dir joblib sortedcontainers ordered-set psutil pyyaml
 ```
