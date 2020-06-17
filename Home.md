@@ -8,3 +8,4 @@
 
 * [Python 3 setup](https://github.com/GeoscienceAustralia/hiperseis/wiki/Python-3-environment-setup)
 
+* [Workflows](https://github.com/GeoscienceAustralia/hiperseis/wiki/Workflows)
