@@ -1,3 +1,4 @@
 # Compute Receiver Functions (RFs)
 
-TBD
+Workflow diagram:
+![Compute RFs](../images/HiPerSeis_Workflows_Compute_RFs.png "Compute RFs")
