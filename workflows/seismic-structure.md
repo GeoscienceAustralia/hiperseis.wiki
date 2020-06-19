@@ -11,7 +11,7 @@ as show in the schematic overview of data sources and processing workflows here:
 
 Test
 
-[[/images/h5py_pyasdf_dependency_diagram.png |Libraries and Packages Relationship]]
+[[/images/HiPerSeis_Workflows_Overview.png "Workflow overview"]]
 
 ## Source data
 
