@@ -11,7 +11,7 @@ as show in the schematic overview of data sources and processing workflows here:
 
 Test
 
-![[/images/HiPerSeis_Workflows_Overview.png |Workflow overview]]
+[/images/HiPerSeis_Workflows_Overview.png |Workflow overview]
 
 ## Source data
 
