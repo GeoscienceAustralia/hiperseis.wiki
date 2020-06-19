@@ -49,12 +49,12 @@ Based on event dataset, the following workflows can be applied.
 
 ### Receiver function workflows
 
-- [Compute RFs](compute-rfs.md)
-- [CCP stacking](ccp-stacking.md)
+- [Compute RFs](compute-rfs)
+- [CCP stacking](ccp-stacking)
 
 ### Other
 
-- [Wavefield decomposition](wavefield-decomposition.md) (experimental)
+- [Wavefield decomposition](wavefield-decomposition) (experimental)
 
 ## Future work
 
