@@ -19,7 +19,7 @@ Note that processes under the "Checking event waveforms" below may feed back int
 
 RF workflows start with a dataset of seismograms time windowed about the arrival time of teleseismic events for a defined set of receiving stations.
 The [`extract_event_traces.py`][1] script performs the extraction process illustrated here:
-[[HiPerSeis_Workflows_Extract_event_traces.png |Extract event traces]]
+[[/images/HiPerSeis_Workflows_Extract_event_traces.png |Extract event traces]]
 
 Suggested future feature:
 - [ ] Update extraction script to apply GPS clock corrections.
