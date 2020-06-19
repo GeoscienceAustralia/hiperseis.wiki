@@ -7,7 +7,7 @@ For Receiver Function module code documentation, see module-specific [README](ht
 A workflow consists of a series of scripts applied sequentially to go from source data to a report or visualization.
 All the seismic structure workflows here start with a collection of extracted event seismograms,
 as show in the schematic overview of data sources and processing workflows here:
-![Workflow overview](../images/HiPerSeis_Workflows_Overview.png "Workflow overview")
+![Workflow overview](/images/HiPerSeis_Workflows_Overview.png "Workflow overview")
 
 ## Source data
 
