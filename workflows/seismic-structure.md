@@ -11,7 +11,7 @@ as show in the schematic overview of data sources and processing workflows here:
 
 ## Source data
 
-For more accurate results, run [GPS clock analysis](gps-clock-analysis.md) and ensure corrections are stored in source dataset stationxml prior to  running these workflow.
+For more accurate results, run [GPS clock analysis](gps-clock-analysis) and ensure corrections are stored in source dataset stationxml prior to  running these workflow.
 
 Note that processes under the "Checking event waveforms" below may feed back into the root data sources, requiring re-extraction of event waveforms.
 
@@ -19,7 +19,7 @@ Note that processes under the "Checking event waveforms" below may feed back int
 
 RF workflows start with a dataset of seismograms time windowed about the arrival time of teleseismic events for a defined set of receiving stations.
 The [`extract_event_traces.py`][1] script performs the extraction process illustrated here:
-![Extract event traces](../images/HiPerSeis_Workflows_Extract_event_traces.png "Extract event traces")
+![Extract event traces](HiPerSeis_Workflows_Extract_event_traces.png "Extract event traces")
 
 Suggested future feature:
 - [ ] Update extraction script to apply GPS clock corrections.
