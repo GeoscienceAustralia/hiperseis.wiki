@@ -41,7 +41,7 @@ preprocessing and filtering. The recommended script for this task is [`plot_netw
 
 ## Validating workflows
 
-Apply the workflows linked below to [synthetic waveforms](synthetics.md) where the input earth model is known.
+Apply the workflows linked below to [synthetic waveforms](synthetics) where the input earth model is known.
 
 ## Analytical Workflows
 
