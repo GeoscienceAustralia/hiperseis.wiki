@@ -31,7 +31,7 @@ additional information is supplied to script [`plot_ccp_batch.py`][1] as shown b
 - Path to the definition file for construction [`FederatedASDFDataSet`][2]. This is required for converting network and station codes into actual latitude/longitude coordinates.
 
 The workflow schematic is shown here:
-![CCP stacking](../images/HiPerSeis_Workflow_CCP_stacking.png "CCP stacking")
+[[/images/HiPerSeis_Workflow_CCP_stacking.png |CCP stacking]]
 
 [1]: https://github.com/GeoscienceAustralia/hiperseis/blob/develop/seismic/receiver_fn/plot_ccp_batch.py
 [2]: https://github.com/GeoscienceAustralia/hiperseis/blob/develop/seismic/ASDFdatabase/FederatedASDFDataSet.py
