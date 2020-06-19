@@ -7,7 +7,7 @@ For Receiver Function module code documentation, see module-specific [README](ht
 A workflow consists of a series of scripts applied sequentially to go from source data to a report or visualization.
 All the seismic structure workflows here start with a collection of extracted event seismograms,
 as show in the schematic overview of data sources and processing workflows here:
-[[images/HiPerSeis_Workflows_Overview.png |Workflow overview]]
+[[/images/HiPerSeis_Workflows_Overview.png |Workflow overview]]
 
 ## Source data
 
@@ -19,7 +19,7 @@ Note that processes under the "Checking event waveforms" below may feed back int
 
 RF workflows start with a dataset of seismograms time windowed about the arrival time of teleseismic events for a defined set of receiving stations.
 The [`extract_event_traces.py`][1] script performs the extraction process illustrated here:
-![Extract event traces](HiPerSeis_Workflows_Extract_event_traces.png "Extract event traces")
+[[HiPerSeis_Workflows_Extract_event_traces.png |Extract event traces]]
 
 Suggested future feature:
 - [ ] Update extraction script to apply GPS clock corrections.
@@ -30,14 +30,14 @@ Run script to check station orientations.  A separate process is required to fee
 orientation corrections back into the source stationxml files. It is suggested that orientation
 corrections be manually vetted prior to applying to station inventory.
 The script for doing this is [`analyze_station_orientations.py`][2]:
-![Analyze station orientations](../images/HiPerSeis_Workflow_Analyze_orientations.png "Analyze station orientations")
+[[/images/HiPerSeis_Workflow_Analyze_orientations.png |Analyze station orientations]]
 
 ## Visualizing event waveforms
 
 It is highly recommended to take the time to visually check your seismograms in detail. Such a visual approach
 can readily reveal problems or unexpected features of waveforms that may need to be taken into account during
 preprocessing and filtering. The recommended script for this task is [`plot_network_event_dataset.py`][3]:
-![Visualize seismograms](../images/HiPerSeis_Workflows_Visualize_event_traces.png "Visualize seismograms")
+[[/images/HiPerSeis_Workflows_Visualize_event_traces.png |Visualize seismograms]]
 
 ## Validating workflows
 
