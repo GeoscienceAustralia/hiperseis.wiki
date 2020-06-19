@@ -11,7 +11,7 @@ In addition to documentation below, see module level [README](https://github.com
 
 RFs are computed by taking event seismograms and job configuration parameters and running them through
 the [`generate_rf.py`][1] script:
-![Compute RFs](/images/HiPerSeis_Workflows_Compute_RFs.png "Compute RFs")
+[[/images/HiPerSeis_Workflows_Compute_RFs.png |Compute RFs]]
 
 This produces a new HDF5 file containing 3-component RFs (ZRT or LQT, depending on the user setting).
 This RF HDF5 file is then ingested into subsequent workflows below.
@@ -28,7 +28,7 @@ pipeline, and to compute said quality metrics only once per RF.
 Therefore computation of RF quality metrics is performed as a distinct step. This is performed by the
 [`rf_quality_filter.py`][2] script shown as the top left to right process flow in the following schematic,
 up to 'RFs quality labelled':
-![RF reporting](../images/HiPerSeis_Workflow_RF_qual_reporting.png "RF reporting")
+[[/images/HiPerSeis_Workflow_RF_qual_reporting.png |RF reporting]]
 
 The quality labelling script simply reads all the RFs and saves a copy of them labelled with additional
 quality metrics in the `stats` field of the individual seismic traces.
