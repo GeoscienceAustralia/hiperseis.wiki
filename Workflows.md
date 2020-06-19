@@ -2,17 +2,17 @@
 
 The following seismic workflows are designed to perform scalable processing over network or continental scale seismic datasets.
 
-* [Seismic structure workflows](workflows/seismic-structure)
+* [Seismic structure workflows](seismic-structure)
 
-* [Inversion workflows](workflows/inversion)
+* [Inversion workflows](inversion)
 
-* [Inventory management workflows](workflows/inventory-management)
+* [Inventory management workflows](inventory-management)
 
 * [GPS Clock analysis workflows](gps-clock-analysis)
 
-* [Synthetic waveforms](workflows/synthetics)
+* [Synthetic waveforms](synthetics)
 
-* [Point dataset blending and plotting](workflows/point-datasets)
+* [Point dataset blending and plotting](point-datasets)
 
 The workflows linked here are the main, top level entry points for each type of processing. Various other
 bespoke workflows can be created by using the under-the-hood functions and modules utilized
