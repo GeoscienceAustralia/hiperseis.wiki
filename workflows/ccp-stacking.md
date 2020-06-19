@@ -1,7 +1,7 @@
 # Common Conversion Point (CCP) Stacking
 
 CCP stacking runs off an RF dataset with quality metric labels applied. Such input file is produced
-by the [Compute RFs workflow](compute-rfs.md). For producing CCP stacking,
+by the [Compute RFs workflow](compute-rfs). For producing CCP stacking,
 additional information is supplied to script [`plot_ccp_batch.py`][1] as shown below.
 
 - Transects file containing a network code on the first line, followed by a series of station code
