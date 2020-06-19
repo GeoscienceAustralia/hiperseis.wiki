@@ -1,6 +1,6 @@
 # Seismic Structure Workflows
 
-See module-specific [README](https://github.com/GeoscienceAustralia/hiperseis/seismic/receiver_fn/README.md) file.
+For Receiver Function module code documentation, see module-specific [README](https://github.com/GeoscienceAustralia/hiperseis/blob/develop/seismic/receiver_fn/README.md) file.
 
 ## Overview
 
