@@ -8,7 +8,7 @@ The following seismic workflows are designed to perform scalable processing over
 
 * [Inventory management workflows](workflows/inventory-management)
 
-* [GPS Clock analysis workflows](workflows/gps-clock-analysis)
+* [GPS Clock analysis workflows](./workflows/gps-clock-analysis)
 
 * [Synthetic waveforms](workflows/synthetics)
 
