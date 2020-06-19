@@ -11,7 +11,7 @@ In addition to documentation below, see module level [README](https://github.com
 
 RFs are computed by taking event seismograms and job configuration parameters and running them through
 the [`generate_rf.py`][1] script:
-![Compute RFs](../images/HiPerSeis_Workflows_Compute_RFs.png "Compute RFs")
+![Compute RFs](/images/HiPerSeis_Workflows_Compute_RFs.png "Compute RFs")
 
 This produces a new HDF5 file containing 3-component RFs (ZRT or LQT, depending on the user setting).
 This RF HDF5 file is then ingested into subsequent workflows below.
