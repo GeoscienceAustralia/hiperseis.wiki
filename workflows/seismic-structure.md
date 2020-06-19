@@ -9,6 +9,10 @@ All the seismic structure workflows here start with a collection of extracted ev
 as show in the schematic overview of data sources and processing workflows here:
 ![Workflow overview](/images/HiPerSeis_Workflows_Overview.png "Workflow overview")
 
+Test
+
+[[/images/h5py_pyasdf_dependency_diagram.png |Libraries and Packages Relationship]]
+
 ## Source data
 
 For more accurate results, run [GPS clock analysis](gps-clock-analysis) and ensure corrections are stored in source dataset stationxml prior to  running these workflow.
