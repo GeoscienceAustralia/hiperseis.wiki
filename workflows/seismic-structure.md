@@ -53,6 +53,11 @@ can readily reveal problems or unexpected features of waveforms that may need to
 preprocessing and filtering. The recommended script for this task is [`plot_network_event_dataset.py`][3]:
 [[/images/HiPerSeis_Workflows_Visualize_event_traces.png |Visualize seismograms]]
 
+Command line arguments to `plot_network_event_dataset.py`:
+- Channel order. To see waveforms as they are in ASDF file, leave as default ZNE. To see components in relation to source back azimuth, use ZRT. ZRT is useful to assess the relative magnitude of components after rotation.
+- Name of event waveform file to plot.
+- Name of output file (PDF format).
+
 ## Validating workflows
 
 Apply the workflows linked below to [synthetic waveforms](synthetics) where the input earth model is known.
