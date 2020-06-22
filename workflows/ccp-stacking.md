@@ -33,5 +33,18 @@ additional information is supplied to script [`plot_ccp_batch.py`][1] as shown b
 The workflow schematic is shown here:
 [[/images/HiPerSeis_Workflow_CCP_stacking.png |CCP stacking]]
 
+The following command line options are the common ones recommended. See `plot_ccp_batch.py --help` for more details.
+- Name of input RF file with quality labels, i.e. output produced by `rf_quality_filter.py`.
+- Name of `FederatedASDFDataSet` initialization file, use to convert station code to earth location.
+- Name of transects definition file. This consists of a network code on the first line, followed by a series of one station code pair per line
+- Filtering options: `--apply-amplitude-filter` is recommended. This is the same option filtering function used in RF stacking for report generation.
+- Plotting options:
+  - Amplitude scale: e.g. `--stack-scale 0.3`. Usable range is expected to be roughly 0.2 to 0.4.
+  - Depth of transect in km: e.g. `--depth 100.0`
+  - Vertical spacing of sample points in depth direction: e.g. `--spacing 1.0`
+- Output **folder** name. Since this script generates one output file *per transect*, the script requires an output folder name in which the files are stored.
+
+Be aware that for small input data volume, the CCP stack plots may be very sparse.
+
 [1]: https://github.com/GeoscienceAustralia/hiperseis/blob/develop/seismic/receiver_fn/plot_ccp_batch.py
 [2]: https://github.com/GeoscienceAustralia/hiperseis/blob/develop/seismic/ASDFdatabase/FederatedASDFDataSet.py
