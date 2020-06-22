@@ -16,6 +16,53 @@ the [`generate_rf.py`][1] script:
 This produces a new HDF5 file containing 3-component RFs (ZRT or LQT, depending on the user setting).
 This RF HDF5 file is then ingested into subsequent workflows below.
 
+The `generate_rf.py` script takes the following options. See `generate_rf.py --help` for correct ordering of command line arguments:
+- Name of job configuration file.
+- Name of the input event waveform file.
+- Name of the output file to write RFs to.
+
+All the details of how to compute the RFs are contained dictionary format in the JSON configuration file. At the time of this writing, the configuration fields are as follows. Note that *this is not valid JSON, and not all fields are required*, this just shows the key names and indicative types. See the source code documentation for full explanations of fields. Users should study some examples before trying to compose these configuration files:
+```JSON
+{
+  "filtering":
+  {
+    "resample_rate": float,
+    "taper_limit": float,
+    "filter_band": [float, float],
+    "channel_pattern": str,
+    "baz_range": [float, float]
+  },
+
+  "processing":
+  {
+    "custom_preproc":
+    {
+      "import": str,
+      "func": str,
+      "args": {}
+    },
+    "trim_start_time": float,
+    "trim_end_time": float,
+    "rotation_type": str,
+    "deconv_domain": str,
+    "gauss_width": float,
+    "water_level": float,
+    "spiking": float,
+    "normalize": bool
+  },
+
+  "system":
+  {
+    "parallel": bool,
+    "memmap": bool,
+    "temp_dir": str,
+    "aggressive_dispatch": bool
+  }
+}
+```
+
+Note that iterative deconvolution produces cleaner RFs, but takes much longer than time or frequency domain deconvolution.
+
 ## Labelling RFs with quality metrics
 
 Filtering RFs prior to stacking is important to obtaining useful results.
