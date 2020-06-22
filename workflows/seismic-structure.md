@@ -42,6 +42,10 @@ corrections be manually vetted prior to applying to station inventory.
 The script for doing this is [`analyze_station_orientations.py`][2]:
 [[/images/HiPerSeis_Workflow_Analyze_orientations.png |Analyze station orientations]]
 
+Command line arguments to `analyze_station_orientations.py`:
+- \[OPTIONAL\] Name of output file in which to save analysis results in JSON format. If not provided, results will only be logged to standard output.
+- Name of event waveform file to analyze.
+
 ## Visualizing event waveforms
 
 It is highly recommended to take the time to visually check your seismograms in detail. Such a visual approach
