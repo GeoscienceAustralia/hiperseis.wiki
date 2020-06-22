@@ -1,6 +1,6 @@
 # Workflows
 
-The following seismic workflows are designed to perform scalable processing over network or continental scale seismic datasets.
+The following seismic workflows are designed to perform scalable processing over network or continental scale seismic datasets.  For detailed documentation and information about usage of Python scripts mentioned in these workflows, run the script with the `--help` option.
 
 * [Seismic structure workflows](seismic-structure)
 
