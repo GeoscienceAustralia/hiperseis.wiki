@@ -115,6 +115,12 @@ To install `basemap` to your Python 3 environment:
    2. Copy built basemap folder from source folder to your Python virtual environment under `site-packages/mpl_toolkits`: `cp /g/data/ha3/am7399/dev/basemap/lib/mpl_toolkits/basemap .`
 8. To test `basemap` install, change to home directory (`cd ~`), and then verify that the following import works in your Python 3 virtual environment: `from mpl_toolkits.basemap import Basemap`
 
+### Add to PYTHONPATH
+
+To use HiPerSeis in the checked out location, you will need to add the root HiPerSeis folder to your PYTHONPATH environment variable.  For example, if you checked out HiPerSeis to folder `dev/hiperseis` relative to your home directory, then in `bash` shell you need to execute the following shell command:
+```
+export PYTHONPATH=$HOME/dev/hiperseis
+```
 
 ### NCI setup summary
 
