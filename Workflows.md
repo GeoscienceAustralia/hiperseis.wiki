@@ -12,7 +12,7 @@ The following seismic workflows are designed to perform scalable processing over
 
 * [Synthetic waveforms](synthetics)
 
-* [Point dataset blending and plotting](point-datasets)
+* [Point dataset blending and plotting](Blending-and-Plotting-Point-Datasets)
 
 The workflows linked here are the main, top level entry points for each type of processing. Various other
 bespoke workflows can be created by using the under-the-hood functions and modules utilized
