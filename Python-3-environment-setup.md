@@ -112,7 +112,7 @@ To install `basemap` to your Python 3 environment:
 6. `pip install -e .` or `python setup.py install`
 7. For some reason, for Python 3 setup this manual hack is required to get `basemap` importing correctly:
    1. `cd ~/venv/py3.6/lib/python3.6/site-packages/mpl_toolkits`
-   2. Copy built basemap folder from source folder to your Python virtual environment under `site-packages/mpl_toolkits`: `cp /g/data/ha3/am7399/dev/basemap/lib/mpl_toolkits/basemap .`
+   2. Copy built basemap folder from source folder to your Python virtual environment under `site-packages/mpl_toolkits`: `cp -R /g/data/ha3/am7399/dev/basemap/lib/mpl_toolkits/basemap .`
 8. To test `basemap` install, change to home directory (`cd ~`), and then verify that the following import works in your Python 3 virtual environment: `from mpl_toolkits.basemap import Basemap`
 
 ### Add to PYTHONPATH
