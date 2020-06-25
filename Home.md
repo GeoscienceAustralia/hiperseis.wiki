@@ -9,3 +9,5 @@
 * [Python 3 setup](Python-3-environment-setup)
 
 * [Workflows](Workflows)
+
+The HiPerSeis [API Reference is available at readthedocs.io](https://hiperseis.readthedocs.io).
