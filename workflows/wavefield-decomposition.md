@@ -13,7 +13,7 @@ The resultant report can be interpreted to obtain estimated of thickness and vel
 
 Note that the `runners.py` script has a feature to allow the same output HDF5 file name to be used for multiple jobs. This is achieved by generating a job timestamp for each job, and storing the results of each job in the HDF5 tree under a root node named with the timestamp. This makes the traceability data intrinsic in the data storage format, and avoids the pitfalls of trying to embed such metadata in file names and trying to handle an explosion of output files that demand management. The `runners.py` script also stores the input job settings dictionary for each station so that this job information is not lost.
 
-Consequently, when the [`plot_nd_batch.py`][4] script is run to generate a report, if it finds more than solution stored in the file then the user will be prompted at the command line to select which solution to plot. The information presented to the user includes both the timestamp of the job and the job name (if run via PBS).  Furthermore, when the solution is plotted the solution input settings are printed for each station.
+Consequently, when the [`plot_nd_batch.py`][4] script is run to generate a report, if it finds more than one solution stored in the file then the user will be prompted at the command line to select which solution to plot. The information presented to the user includes both the timestamp of the job and the job name (if run via PBS).  Furthermore, when the solution is plotted to PDF the solution input settings are printed for each station.
 
 ### Warning on re-using output file
 
