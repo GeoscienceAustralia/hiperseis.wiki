@@ -1,22 +1,18 @@
 # Python 3 setup
 
+## Setup Python Virtual Environment
+
 ### Linux
 
-TBD
+Set up virtual Python 3 environment for use with HiPerSeis using the customary process.
 
 ### Windows
 
-TBD. Anaconda distribution is recommended.
+Anaconda distribution is recommended. Set up virtual Python 3 environment for use with HiPerSeis according to Anaconda directions.
 
-Windows notes:
-* `toeplitz` library may not work on Windows - this is an issue yet to be resolved
-* Instead of `tables`, under Windows do `pip install pytables`
+### NCI: VDI
 
-## NCI
-
-This section describes setup on the Australian [National Computational Infrastructure (NCI)](https://nci.org.au) facilities. NCI has two primary high end computational resource platforms - [Gadi](https://nci.org.au/our-systems/hpc-systems) for batch HPC computation, and [VDI](https://nci.org.au/our-services/data-services) for interactive development and analysis. Below are documented the setup steps for Python 3 on each of these platforms.
-
-### VDI
+This and the following section describes setup on the Australian [National Computational Infrastructure (NCI)](https://nci.org.au) facilities. NCI has two primary high end computational resource platforms - [Gadi](https://nci.org.au/our-systems/hpc-systems) for batch HPC computation, and [VDI](https://nci.org.au/our-services/data-services) for interactive development and analysis. Below are documented the setup steps for Python 3 on each of these platforms.
 
 **Initial setup of Python 3 virtual environment:**
 
@@ -39,12 +35,13 @@ module load proj/4.9.3
 module list
 source ~/venv/py3.6.2/bin/activate
 ```
-6. Log out of VDI terminal and log in again.
-7. Each time you log in, run `source ~/py36_vdi_setup.sh` to activate your Python 3 virtual environment.
+6. Log out of VDI terminal
 
-For remainder of setup, follow instructions under **Installation of libraries to Python 3 virtual environment** below.
+**Subsequent logins**
 
-### Gadi
+Each time you log in, run `source ~/py36_vdi_setup.sh` to activate your Python 3 virtual environment.
+
+### NCI: Gadi
 
 **Initial setup of Python 3 virtual environment:**
 
@@ -67,34 +64,38 @@ module list
 source ~/venv/py3.6/bin/activate
 ```
 6. Log out of gadi and log in again.
-7. Each time you log in, run `source ~/py36_gadi_setup.sh` to activate your Python 3 virtual environment.
 
-**Installation of libraries to Python 3 virtual environment:**
+**Subsequent logins**
 
-1. Make sure you have run `source ~/py36_gadi_setup.sh` immediately after login.
-2. It is a good idea to verify you are seeing the correct versions of `python` and `pip`. Confirm that `which python` and `which pip` return paths to your `venv/py3.6/bin` folder.
-3. It is suggested at first to update `pip` using `pip install --upgrade pip`.
-4. For installing subsequent libraries using `pip`, it is highly recommended to always use the `--no-cache-dir` option to prevent `pip` from locally caching library downloads, as this can use up a lot of the very limited user home directory disk quota.
-5. Note that `shapely` needs to be installed as `--no-binary` to make sure it builds against the loaded version of the GEOS library (see below list of pip install commands).
-6. This is not necessarily an exhaustive list of packages to install and the user should check the `requirements.txt` files in modules of the `hiperseis` library.  `pip install` the following packages (doing them a few at a time can make it easier to build up your environment incrementally and isolate installation problems more easily):
+Each time you log in, run `source ~/py36_gadi_setup.sh` to activate your Python 3 virtual environment.
+
+## Clone HiPerSeis Repository
+
+See instructions in the root level [README for HiPerSeis](https://github.com/GeoscienceAustralia/hiperseis/blob/develop/README.rst) to clone and initialize your local copy of the repository.
+
+## Installing Package Depenencies
+
+1. First update `pip` using `pip install --upgrade pip`
+2. Change to the directory where you have checked out HiPerseis, i.e. the HiPerSeis root directory.
+3. Install library requirements: `pip install -r requirements.txt`
+4. Install library test requirements: `pip install -r tests/requirements.txt`
+
+This default setup is sufficient for most use cases, and is intended to be sufficient for running unit tests.
+
+## Add to PYTHONPATH
+
+To use HiPerSeis in the checked out location, you will need to add the root HiPerSeis folder to your PYTHONPATH environment variable.  For example, if you checked out HiPerSeis to folder `dev/hiperseis` relative to your home directory, then in `bash` shell you need to execute the following shell command:
 ```
-pip install --no-cache-dir numpy pandas click scipy
-pip install --no-cache-dir Cython
-pip install --no-cache-dir pyproj==1.9.6
-pip install --no-cache-dir dask decorator joblib distributed
-pip install --no-cache-dir fastdtw matplotlib
-pip install --no-cache-dir obspy toeplitz netcdf4 mpi4py h5py obspyh5
-pip install --no-cache-dir pathlib2 pyasdf pytz tqdm Rtree
-pip install --no-cache-dir requests requests-mock tables ujson xarray
-pip install --no-cache-dir scikit-learn
-pip install --no-cache-dir shapely --no-binary shapely
-pip install --no-cache-dir geographiclib
-pip install --no-cache-dir cartopy>=0.18.0
-pip install --no-cache-dir rf==0.8.0
-pip install --no-cache-dir joblib sortedcontainers ordered-set psutil pyyaml
+export PYTHONPATH=$HOME/dev/hiperseis
 ```
 
-Further libraries are required in order to use the full capabilities of `hiperseis`, in particular `basemap` cannot be trivially installed with a single `pip install` command.
+## Test HiPerSeis
+
+To test your setup, in the root HiPerSeis folder enter `pytest` to run tests and check they pass.
+
+## Advanced usage
+
+Further libraries are required in order to use the full capabilities of `hiperseis`, in particular `basemap` cannot be trivially installed with a single `pip install` command. In future `basemap` will be removed in favour of `cartopy`.
 
 **basemap library**
 
@@ -114,17 +115,6 @@ To install `basemap` to your Python 3 environment:
    1. `cd ~/venv/py3.6/lib/python3.6/site-packages/mpl_toolkits`
    2. Copy built basemap folder from source folder to your Python virtual environment under `site-packages/mpl_toolkits`: `cp -R /g/data/ha3/am7399/dev/basemap/lib/mpl_toolkits/basemap .`
 8. To test `basemap` install, change to home directory (`cd ~`), and then verify that the following import works in your Python 3 virtual environment: `from mpl_toolkits.basemap import Basemap`
-
-### Add to PYTHONPATH
-
-To use HiPerSeis in the checked out location, you will need to add the root HiPerSeis folder to your PYTHONPATH environment variable.  For example, if you checked out HiPerSeis to folder `dev/hiperseis` relative to your home directory, then in `bash` shell you need to execute the following shell command:
-```
-export PYTHONPATH=$HOME/dev/hiperseis
-```
-
-### NCI setup summary
-
-If the above steps succeeded, you should be ready to use Python 3 on NCI with the `hiperseis` library.
 
 -------------------
 
