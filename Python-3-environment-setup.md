@@ -76,9 +76,11 @@ See instructions in the root level [README for HiPerSeis](https://github.com/Geo
 ## Installing Package Depenencies
 
 1. First update `pip` using `pip install --upgrade pip`
-2. Change to the directory where you have checked out HiPerSeis, i.e. the HiPerSeis root directory.
-3. Install library requirements: `pip install -r requirements.txt`
-4. Install library test requirements: `pip install -r tests/requirements.txt`
+2. Install `pip-tools` using `pip install pip-tools`
+3. Change to the directory where you have checked out HiPerSeis, i.e. the HiPerSeis root directory.
+4. Recompile requirements using `pip-compile`
+5. Install library requirements: `pip install -r requirements.txt`
+6. Install library test requirements: `pip install -r tests/requirements.txt`
 
 This default setup is sufficient for most use cases, and is intended to be sufficient for running unit tests.
 
