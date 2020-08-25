@@ -138,6 +138,7 @@ method used, a text file of format `LON LAT TOTAL_WEIGHT` is produced, which can
 
 This workflow is developed around Moho depth, but any data can be gridded, so long as the data
 files follow the format of:
+
 `# Sta,Lon,Lat,Value,Weight`
 
 ## Corrections
