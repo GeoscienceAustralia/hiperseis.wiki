@@ -113,7 +113,7 @@ STA WEIGHT
 ```
 Each row is a station name with a desired sample weight.
 
-This can be executed using `python conversion_helper.py data.csv weights.txt`. Every reading from
+This can be executed using `python conversion_helper.py data.csv --weights-file weights.txt`. Every reading from
 the stations listed in the text file will be set to the specified weight. Unlisted stations will
 have their weight set to 1.0.
 
