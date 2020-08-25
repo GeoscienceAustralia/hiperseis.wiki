@@ -53,7 +53,7 @@ An [example config](https://github.com/GeoscienceAustralia/hiperseis/tree/develo
   - `data`: The data file. See the section below on 'Data Format' for more information.
   - `weight`: The overall weight of the method. This is multiplied by each sample weight to produce
     a total relative weight for each sample. See [1] for more information about weighting.
-  - `scale_length`: The scale length variable for the spatial spread algorithm, in decimal degrees.
+  - `scale_length`: The scale length variable for the spatial spread algorithm, in degrees.
     See [1] for more
     information about the spatial spread algorithm.
 
@@ -81,7 +81,7 @@ An [example config](https://github.com/GeoscienceAustralia/hiperseis/tree/develo
 - `bounds`: A bounding box of format `[min lon, min lat, max lon, max lat]`. This defines the extent
   of the grid to be interpolated and the extent of plots and maps produced. If not provided, the
   extent is derived from the minimum and maximum bounds of the aggregate datasets.
-- `grid_interval`: Required. The grid interval in decimal degrees. E.g. 0.25 will interpolate the
+- `grid_interval`: Required. The grid interval in degrees. E.g. 0.25 will interpolate the
   data to a grid with cell size 0.25 x 0.25 degrees.
 - `output_directory`: Directory to contain the output. If not provided, the current working
   directory is used.
@@ -112,6 +112,7 @@ a second file containing weights can be provided, of format:
 STA WEIGHT
 ```
 Each row is a station name with a desired sample weight.
+
 This can be executed using `python conversion_helper.py data.csv weights.txt`. Every reading from
 the stations listed in the text file will be set to the specified weight. Unlisted stations will
 have their weight set to 1.0.
@@ -156,7 +157,9 @@ CCP correction by H-K values is supported. Config example:
               "output_file": "/home/bren/data_passive/MOHO/hk_ccp_correction/ccp_corrected.csv"
           }
       ],
-
+      "methods":
+      ...
+}
 ```
 Adding this block will correct the CCP readings by H-k readings by applying the difference
 between the H-k median value and CCP median value to the CCP readings for each station.
@@ -166,13 +169,14 @@ as the data for a method.
 
 ## Developer notes
 
-The [moho_config](https://desktop.arcgis.com/en/arcmap/10.3/manage-data/raster-and-images/vector-field-renderer-function.htm)
+The [moho_config](https://github.com/GeoscienceAustralia/hiperseis/tree/develop/seismic/receiver_fn/moho_config.py)
 module contains constants for the configuration keys and config validation. If the config schema
-is modified, it's recommended to provide the new key a constant and add it to the relevant
-`SUPPORTED_KEYS` list so it can pass validation.
+is modified, provide the new key a constant and add it to the relevant
+`SUPPORTED_KEYS` list so it can pass validation. It's recommended to validate the parameter's type,
+check if it exists if required etc., in the `validate` function.
 
-If further correction or preprocessing functions are added, a mapping of the config key to the
-correction function must be added to `CORR_FUNC_MAP`.
+If further correction or preprocessing functions are added, add a mapping of the `correction_func` parameter to the
+correction function to `CORR_FUNC_MAP`.
 
 # Original documentation
 
