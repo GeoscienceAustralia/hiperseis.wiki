@@ -106,6 +106,9 @@ The method data files must be CSV and in a particular format. See example:
 # survey_location, lat, lon
 GA,-35.343,149.158
 
+# For 'TIME' below, we can use Unix epoch (e.g. 1600131276) 
+# or ISO (e.g. 2020-09-15T00:54:36)
+
 # START
 # TIME 1600131276
 # Net,Sta,Lon,Lat,Depth,Weight,Additional_Column,Another_Column
@@ -134,9 +137,9 @@ in the rows before the `START` flag.
 This is a flag used to separate unstructured user data from the structured sample data. Data following
 this flag will be blended and plotted. 
 
-The following row can be an optional timestamp, formatted as `# TIME 1600131276`. The time itself
-is given as a Unix timestamp (seconds since epoch). This timestamp, if provided, can be used 
-by quality selection algorithms (TODO: add link to section once complete).
+The following row can be an optional timestamp, formatted as `# TIME <timestamp>`. The time itself
+can given as a Unix timestamp (e.g. `1600131276`) or in ISO format (e.g. `2020-09-15T00:54:46`). 
+This timestamp, if provided, can be used by quality selection algorithms (TODO: add link to section once complete).
 
 The data header can be placed after the `START` flag, or after the timestamp if provided.
 
