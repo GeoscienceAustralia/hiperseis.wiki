@@ -199,7 +199,7 @@ The network and station codes will be joined as 'NET.STA' and be used to lookup 
 
 Excel can be used to generate this file by saving your spreadsheet as CSV. For example, the below spreadsheet:
 
-![](https://github.com/GeoscienceAustralia/hiperseis/blob/bren/pv349-new-format/docs/images/excel_capture.PNG)
+![](https://github.com/GeoscienceAustralia/hiperseis/blob/develop/docs/images/excel_capture.PNG)
 
 Results in the following CSV file:
 
@@ -239,9 +239,8 @@ method used, a text file of format `LON LAT TOTAL_WEIGHT` is produced, which can
 
 ## Gridding other data
 
-This workflow is developed around Moho depth, but any data can be gridded, so long as the data
-files follow the format of:
-`# Sta,Lon,Lat,Value,Weight`
+This workflow is developed around Moho depth, but any data can be gridded by following the specified file format
+and providing the name of the column to grid to the workflow config.
 
 ## Corrections
 
