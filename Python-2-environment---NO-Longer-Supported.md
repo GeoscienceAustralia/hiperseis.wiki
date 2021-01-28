@@ -2,7 +2,7 @@ Note:  [Python-2 has reached its official End-Of-Life.](https://www.python.org/d
 So we recommend to use Python-3 first - [See the instructions.](https://github.com/GeoscienceAustralia/hiperseis/wiki/Python-3-environment-setup) 
 ***
 
-# Python 2 setup
+# Python-2 setup
 
 ## NCI
 
