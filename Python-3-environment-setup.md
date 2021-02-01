@@ -11,13 +11,13 @@ See [HiPerSeis in Ubuntu Linux ](https://github.com/GeoscienceAustralia/hipersei
 
 Anaconda distribution is recommended. Set up virtual Python 3 environment for use with HiPerSeis according to Anaconda directions.
 
-### NCI: VDI
+### NCI: Gadi
 
 This and the following section describes setup on the Australian [National Computational Infrastructure (NCI)](https://nci.org.au) facilities. NCI has two primary high end computational resource platforms - [Gadi](https://nci.org.au/our-systems/hpc-systems) for batch HPC computation, and [VDI](https://nci.org.au/our-services/data-services) for interactive development and analysis. Below are documented the setup steps for Python 3 on each of these platforms.
 
 **Initial setup of Python 3 virtual environment:**
 
-Start from a freshly opened terminal window on VDI.
+Start from a freshly opened terminal window on Gadi.
 
 1. In home directory, `mkdir venv` if this folder does not yet exist.
 2. `module purge`
@@ -36,39 +36,19 @@ module load proj/6.2.1
 
 source ~/venv/py3.7/bin/activate
 ```
-6. Log out of VDI terminal
+6. Log out of Gadi terminal
 
 **Subsequent logins**
 
-Each time you log in, run `source ~/py36_vdi_setup.sh` to activate your Python 3 virtual environment.
+Each time you log in, run `source ~/py37_vdi_setup.sh` to activate your Python 3 virtual environment.
 
-### NCI: Gadi
+### NCI: VDI
 
-**Initial setup of Python 3 virtual environment:**
+You have to repeat the same procedure described above for Gadi, as they have different home directory.
 
-Start from a fresh login on gadi.nci.org.au
+However, the problem is that VDI has only 2GB of quota for user's home dir. It is not big enough to store the python packages in the virtual environment dir in user home. 
 
-1. In home directory, `mkdir venv` if this folder does not yet exist.
-2. `module purge`
-3. `module load python3-as-python`
-4. `python3 -m venv venv/py3.6`
-5. Create a new file in your Gadi home directory named `py36_gadi_setup.sh` and paste the following into it:
- ```
-export LC_ALL=en_AU.UTF-8
-export LANG=en_AU.UTF-8
-module load openmpi/2.1.6-mt
-module load python3-as-python
-module load hdf5/1.8.21p
-module load geos/3.8.0
-module load proj/6.2.1
-module list
-source ~/venv/py3.6/bin/activate
-```
-6. Log out of gadi and log in again.
-
-**Subsequent logins**
-
-Each time you log in, run `source ~/py36_gadi_setup.sh` to activate your Python 3 virtual environment.
+We recommend to use a project space like /g/data/ha3/{username}. See an example script in hiperseis repo vdi_setup.sh. 
 
 ## Clone HiPerSeis Repository
 
