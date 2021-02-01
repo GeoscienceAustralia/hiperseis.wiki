@@ -4,7 +4,7 @@
 
 * [Python-3 virtual environment initial setup](Python-3-environment-setup) 
 
-* [How to setup HiperSeis in Ubuntu Linux](HiPerSeis-Installation-Guide-on-Ubuntu-18.04-Linux-System)
+* [How to setup HiperSeis in Ubuntu Linux](HiPerSeis-Installation-Guide-on-Ubuntu-Linux-System)
 
 
 * [Workflows](Workflows)
