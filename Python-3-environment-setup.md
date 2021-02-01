@@ -4,7 +4,8 @@
 
 ### Linux
 
-Set up virtual Python 3 environment for use with HiPerSeis using the customary process. See [HiPerSeis in Ubuntu Linux ](https://github.com/GeoscienceAustralia/hiperseis/wiki/HiPerSeis-Installation-Guide-on-Ubuntu-18.04-Linux-System)
+Set up virtual Python 3 environment for use with HiPerSeis. 
+See [HiPerSeis in Ubuntu Linux ](https://github.com/GeoscienceAustralia/hiperseis/wiki/HiPerSeis-Installation-Guide-on-Ubuntu-18.04-Linux-System)
 
 ### Windows
 
@@ -20,20 +21,20 @@ Start from a freshly opened terminal window on VDI.
 
 1. In home directory, `mkdir venv` if this folder does not yet exist.
 2. `module purge`
-3. `module load python3/3.6.2`
-4. `python3 -m venv venv/py3.6.2`
-5. Create a new file in your VDI home directory named `py36_vdi_setup.sh` and paste the following into it:
+3. `module load python3/3.7.4`
+4. `python3 -m venv venv/py3.7`
+5. Create a new file in your VDI home directory named `py37_vdi_setup.sh` and paste the following into it:
 ```
 module purge
-module load git
-module load gcc/4.9.0
-module load python3/3.6.2
-module load openmpi/1.8.8
-module load libspatialindex/1.8.5
-module load geos/3.5.0
-module load proj/4.9.3
-module list
-source ~/venv/py3.6.2/bin/activate
+
+module load pbs  
+module load python3/3.7.4 
+module load hdf5/1.10.5p 
+module load openmpi  
+module load geos/3.8.0  
+module load proj/6.2.1
+
+source ~/venv/py3.7/bin/activate
 ```
 6. Log out of VDI terminal
 
