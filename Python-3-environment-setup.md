@@ -4,7 +4,7 @@
 
 ### Linux
 
-Set up virtual Python 3 environment for use with HiPerSeis using the customary process.
+Set up virtual Python 3 environment for use with HiPerSeis using the customary process. See [HiPerSeis in Ubuntu Linux ](https://github.com/GeoscienceAustralia/hiperseis/wiki/HiPerSeis-Installation-Guide-on-Ubuntu-18.04-Linux-System)
 
 ### Windows
 
