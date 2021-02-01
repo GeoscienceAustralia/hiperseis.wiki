@@ -23,7 +23,7 @@ Start from a freshly opened terminal window on Gadi.
 2. `module purge`
 3. `module load python3/3.7.4`
 4. `python3 -m venv venv/py3.7`
-5. Create a new file in your VDI home directory named `py37_vdi_setup.sh` and paste the following into it:
+5. Create a new file in your Gadi home directory named `py37_vdi_setup.sh` and paste the following into it:
 ```
 module purge
 
@@ -44,11 +44,11 @@ Each time you log in, run `source ~/py37_vdi_setup.sh` to activate your Python 3
 
 ### NCI: VDI
 
-You have to repeat the same procedure described above for Gadi, as they have different home directory.
+You would have to repeat the same procedure described above.
 
-However, the problem is that VDI has only 2GB of quota for user's home dir. It is not big enough to store the python packages in the virtual environment dir in user home. 
+However, the problem is that VDI has only 2GB of quota for user's home dir. It is not big enough to install the python packages in the virtual environment set up in user home. 
 
-We recommend to use a project space like /g/data/ha3/{username}. See an example script in hiperseis repo vdi_setup.sh. 
+We recommend to use a project space like /g/data/ha3/{username}. See [the example script in repository](https://github.com/GeoscienceAustralia/hiperseis/blob/develop/vdi_env.sh)
 
 ## Clone HiPerSeis Repository
 
@@ -63,7 +63,9 @@ See instructions in the root level [README for HiPerSeis](https://github.com/Geo
 5. Install library requirements: `pip install -r requirements.txt`
 6. Install library test requirements: `pip install -r tests/requirements.txt`
 
-This default setup is sufficient for most use cases, and is intended to be sufficient for running unit tests.
+
+#### At this point the setup is sufficient for most use cases, and is intended to be sufficient for running unit tests, except for the parallel h5py and parallel pyasdf. These parallel library need special set up and described in [the Wikipage](https://github.com/GeoscienceAustralia/hiperseis/wiki/Build-and-Install-Parallel-H5Py-and-PyASDF-in-NCI)
+
 
 ## Add to PYTHONPATH
 
