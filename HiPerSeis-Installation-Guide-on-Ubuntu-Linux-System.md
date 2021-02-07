@@ -1,7 +1,6 @@
 # Create a virtual environment
 
-This guide describes how to install and set up HiPerSeis in a Ubuntu-18.04 Linux Desktop.
-
+This guide describes how to install and set up HiPerSeis in a Ubuntu (18.04, 20.04) Linux.
 There are different ways to setup a development environment for a Python package. Here we recommend to use Python-3 virtual environments.
 
 Firstly,make a directory where you would like to store your Python-3 virtual environments.
@@ -58,9 +57,21 @@ See https://github.com/GeoscienceAustralia/ellip-corr
 
 > python setup.py test
 
+
 # Install setup the HiPerSeis
 
-First, make sure to have mpi libraries installed: `sudo apt install libopenmpi-dev openmpi*`
+
+## Installing Package Depenencies
+
+1. First, make sure to have required binary libraries (mpi, fortran, gcc, geos, etc) are installed: `sudo apt install libopenmpi-dev openmpi*`; `sudo apt install flang-7`; `sudo apt install libgeos++-dev libproj-dev`
+
+1. Update `pip` using `pip install --upgrade pip`
+2. Install `pip-tools` using `pip install pip-tools wheel`
+3. Change to the directory where you have checked out HiPerSeis, i.e. the HiPerSeis root directory.
+4. Recompile requirements using `pip-compile`
+5. Install library requirements: `pip install -r requirements.txt`
+6. Install library test requirements: `pip install -r tests/requirements.txt`
+
 
 Then use the following command to set up hiperseis:
 
