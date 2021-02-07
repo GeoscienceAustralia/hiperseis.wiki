@@ -63,7 +63,7 @@ See https://github.com/GeoscienceAustralia/ellip-corr
 
 ## Installing Package Depenencies
 
-1. First, make sure to have required binary libraries (mpi, fortran, gcc, geos, etc) are installed: `sudo apt install libopenmpi-dev openmpi*`; `sudo apt install flang-7`; `sudo apt install libgeos++-dev libproj-dev`
+1. First, make sure to have required binary libraries (mpi, fortran, gcc, geos, etc) are installed: `sudo apt install libopenmpi-dev openmpi*`; `sudo apt install gfortran flang-7`; `sudo apt install libgeos++-dev libproj-dev`
 
 1. Update `pip` using `pip install --upgrade pip`
 2. Install `pip-tools` using `pip install pip-tools wheel`
